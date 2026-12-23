@@ -139,7 +139,7 @@ export default function App() {
 
               {onb === 'welcome' && (<div className="scr onb">
                 <Wordmark light size={20} />
-                <img className="welcome-art" src={art('s-transition')} alt="" />
+                <img className="welcome-art" src={art('flower-chrome')} alt="" />
                 <h2 className="disp">Ideas are just the <span className="cit">beginning.</span></h2>
                 <p className="sub">A place to explore, create and make things your own.</p>
                 <button className="btn citron wide" onClick={() => { setDir('fwd'); setOnb('intent') }}>Get started</button>
@@ -156,7 +156,7 @@ export default function App() {
               {!onb && screen === 'chat' && (<div className="scr chat">
                 <div className="ahead"><Wordmark light size={20} /><button className="icon" aria-label="New conversation" onClick={newChat}><Plus size={20} /></button></div>
                 {thread.length === 0 ? (<div className="empty-chat">
-                  <img src={art('s-ribbon')} alt="" />
+                  <span className="disc-art"><img src={art('s-ribbon')} alt="" /></span>
                   <h2 className="disp sm">What’s on your mind?</h2>
                   <p className="sub">Start with an idea, even if it’s unfinished.</p>
                   {PROMPTS.slice(1).map((p) => { const I = ICONS[p.icon]; return <button key={p.id} className="pcard" onClick={() => ask(p.id, p.label)}><I size={18} />{p.short}</button> })}
@@ -234,7 +234,7 @@ export default function App() {
                 <p className="sub">Your saved words, ideas and images.</p>
                 <div className="lctl"><div className="pills">{['All', 'Images', 'Text'].map((f) => <button key={f} className={lFilter === f ? 'on' : ''} aria-pressed={lFilter === f} onClick={() => setLFilter(f)}>{f}</button>)}</div>
                   <button className="tlink light sm" onClick={() => setSort((s) => (s === 'recent' ? 'oldest' : 'recent'))}>{sort === 'recent' ? 'Most recent' : 'Oldest first'}</button></div>
-                {shownLib.length === 0 ? (<div className="empty"><img src={art('s-glass')} alt="" /><h3>Room for your next idea.</h3><p>Save a response or artwork to find it here.</p><button className="btn citron sm" onClick={() => go('create')}>Explore Create</button></div>) : (
+                {shownLib.length === 0 ? (<div className="empty"><span className="disc-art"><img src={art('s-glass')} alt="" /></span><h3>Room for your next idea.</h3><p>Save a response or artwork to find it here.</p><button className="btn citron sm" onClick={() => go('create')}>Explore Create</button></div>) : (
                   <div className="lgrid">{shownLib.map((x) => (<button key={x.id} className={'lcard ' + x.kind} onClick={() => { setItem(x); setDir('fwd') }}>
                     {x.kind === 'image' ? <img src={art(x.img)} alt="" /> : <p className="lbody">{x.body}</p>}
                     <b>{x.title}</b><small>{x.meta}{x.example && <em>Example</em>}</small></button>))}</div>)}
@@ -260,21 +260,21 @@ export default function App() {
       <section className="wrap explore" id="explore">
         <h2 className="sh" data-reveal>Every idea needs somewhere to go.</h2>
         <div className="egrid">
-          {[['chat', 'Think out loud.', 'Find a direction, shape a sentence or explore an idea.', 's-ribbon', 'f-chat'], ['create', 'Give it form.', 'Explore different visual interpretations of a thought.', 's-chrome', 'f-create'], ['templates', 'Skip the blank page.', 'Start with a useful structure and make it your own.', 's-ceramic', 'f-tpl'], ['library', 'Keep what clicks.', 'Revisit the words and images worth holding on to.', 's-glass', 'f-lib']].map(([k, t, d, a, c], i) => (
+          {[['chat', 'Think out loud.', 'Find a direction, shape a sentence or explore an idea.', 's-ribbon', 'f-chat'], ['create', 'Give it form.', 'Explore different visual interpretations of a thought.', 'flower-chrome', 'f-create'], ['templates', 'Skip the blank page.', 'Start with a useful structure and make it your own.', 's-ceramic', 'f-tpl'], ['library', 'Keep what clicks.', 'Revisit the words and images worth holding on to.', 's-glass', 'f-lib']].map(([k, t, d, a, c], i) => (
             <article key={k} className={'feat ' + c} data-reveal style={{ '--d': i * 80 + 'ms' }}>
               <div className="ftxt"><span className="mono">{TABS.find((x) => x[0] === k)[1]}</span><h3>{t}</h3><p>{d}</p><button className="flink" onClick={() => toPhone(k)}>Open {TABS.find((x) => x[0] === k)[1]} <ArrowRight size={16} /></button></div>
-              <img src={art(a)} alt="" loading="lazy" />
+              <div className="fart"><img src={art(a)} alt="" loading="lazy" /></div>
             </article>))}
         </div>
       </section>
 
       <section className="thought" id="how">
         <div className="wrap">
-          <h2 data-reveal>A thought becomes a <em className="outline cit">thing.</em></h2>
+          <h2 data-reveal>A thought becomes a <span className="cit">thing.</span></h2>
           <div className="stages">
             <svg className="conn" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5 H1000" pathLength="1" /></svg>
             <div className="stg" data-reveal><span className="mono">01 · The prompt</span><div className="spanel ptext">“A sculptural glass flower with folded chrome petals.”</div><p>Start with the image in your head, however rough.</p></div>
-            <div className="stg" data-reveal style={{ '--d': '120ms' }}><span className="mono">02 · The direction</span><div className="spanel pdir"><span className="chip on">Chrome</span><span className="chip">1:1</span><img src={art('flower-chrome')} alt="" /></div><p>Choose a material and a format.</p></div>
+            <div className="stg" data-reveal style={{ '--d': '120ms' }}><span className="mono">02 · The direction</span><div className="spanel pdir"><div className="pgrid">{STYLES.map((s) => <div key={s.id} className={'pv' + (s.id === 'chrome' ? ' on' : '')}><img src={art(s.thumb)} alt="" /><span>{s.name}</span></div>)}</div><span className="ratio-ind"><i /> 1:1</span></div><p>Choose a material and a format.</p></div>
             <div className="stg" data-reveal style={{ '--d': '240ms' }}><span className="mono">03 · The result</span><div className="spanel"><img className="full" src={art('flower-chrome')} alt="Glass flower with folded chrome petals, chrome style" /></div><p>A prepared sample artwork for that exact prompt.</p></div>
           </div>
           <button className="btn citron" onClick={() => { setCPrompt(EXAMPLE_PROMPT); setCStyle('chrome'); setRatio('1:1'); setPhase('form'); toPhone('create') }}>Try this prompt <ArrowRight size={18} /></button>
@@ -283,7 +283,7 @@ export default function App() {
 
       <section className="wrap philo" id="about">
         <div data-reveal>
-          <h2 className="big-st">Less blank page.<br /><em className="outline">More possibility.</em></h2>
+          <h2 className="big-st"><span className="l1">Less blank page.</span><em className="outline l2">More possibility.</em></h2>
           <p>MagicAI is a fictional creative assistant designed to explore expressive interfaces, visual storytelling and the interaction between ideas and tools.</p>
           <div className="row"><button className="btn carbon" onClick={() => toPhone('chat')}>Explore the prototype again</button><button className="tlink" onClick={() => { setOnb('welcome'); setDir('fwd'); stage.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>View onboarding</button></div>
         </div>
