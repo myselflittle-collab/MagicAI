@@ -1,0 +1,255 @@
+"""The MagicAI Behance boards (3200 px wide): a digital art exhibition. Every board is a gallery room:
+white walls, framed artworks, wall labels, 1-3 phones (one wall of five), variable heights."""
+from ui import C, ic, mark, logo
+
+V, VE, K, P, I, W, M, L = C["violet"], C["verm"], C["carbon"], C["peri"], C["ice"], C["white"], C["mute"], C["line"]
+N = 15
+
+CSS = f"""
+.board{{width:3200px;position:relative;overflow:hidden;background:{W};color:{K};font-family:Man}}
+.board.dark{{background:{K};color:#fff}} .board.vio{{background:{V};color:#fff}} .board.ice{{background:{I}}} .board.peri{{background:#E9E4FF}}
+.bh{{position:absolute;top:70px;left:160px;right:160px;display:flex;justify-content:space-between;align-items:center;font:600 26px Man;letter-spacing:.14em;text-transform:uppercase;color:{M}}}
+.dark .bh,.vio .bh{{color:rgba(255,255,255,.62)}}
+.bf{{position:absolute;bottom:64px;left:160px;right:160px;display:flex;justify-content:space-between;font:500 24px Man;color:{M}}}
+.dark .bf,.vio .bf{{color:rgba(255,255,255,.55)}}
+.k{{font:700 28px Man;letter-spacing:.16em;text-transform:uppercase;color:{V}}}
+.dark .k{{color:{P}}} .vio .k{{color:{I}}}
+.h1{{font:700 150px/1.0 Unb;letter-spacing:-.055em}}
+.h2{{font:700 104px/1.04 Unb;letter-spacing:-.05em}}
+.h3{{font:700 54px/1.12 Unb;letter-spacing:-.04em}}
+.lead{{font:500 40px/1.5 Man;color:{M}}}
+.dark .lead{{color:#B9B2D8}} .vio .lead{{color:rgba(255,255,255,.82)}}
+.ph{{position:absolute;border-radius:78px;padding:16px;background:#fff;box-shadow:0 2px 0 #fff inset,0 0 0 2px #E4E0F3,0 70px 120px -30px rgba(27,23,48,.35)}}
+.dark .ph{{background:#2A2447;box-shadow:0 0 0 2px #3a3260,0 70px 120px -20px rgba(0,0,0,.6)}}
+.ph img{{display:block;border-radius:62px}}
+.frame{{position:absolute;background:#fff;padding:28px;box-shadow:0 1px 0 #fff,0 50px 100px -40px rgba(27,23,48,.45),0 0 0 1px #E4E0F3}}
+.frame img{{display:block;width:100%;height:100%;object-fit:cover}}
+.lbl{{position:absolute;width:440px;background:#fff;padding:26px 28px;border-radius:6px;box-shadow:0 0 0 1px #E4E0F3;font:500 24px/1.45 Man;color:{M}}}
+.lbl b{{display:block;font:700 28px/1.3 Man;color:{K};margin-bottom:4px}} .lbl i{{display:block;font:600 21px Man;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:{V};margin-bottom:10px}}
+.dark .lbl{{background:#241E40;box-shadow:0 0 0 1px #3a3260;color:#B9B2D8}} .dark .lbl b{{color:#fff}} .dark .lbl i{{color:{P}}}
+.num{{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:{VE};color:#fff;font:700 26px Unb}}
+.chipb{{display:inline-flex;align-items:center;gap:12px;font:700 26px Man;padding:16px 26px;border-radius:999px;background:#fff;box-shadow:0 0 0 2px {L}}}
+"""
+
+def board(n, room, inner, h=1800, cls=""):
+    return (f'<section class="board {cls}" style="height:{h}px"><div class="bh"><span>MagicAI · An exhibition in {N} rooms</span><span>Room {n:02d} · {room}</span></div>'
+            f'{inner}<div class="bf"><span>Concept app · After Rain, its founder and all images are fictional</span><span>Concept &amp; art direction: Purnananda Mishra</span></div></section>')
+
+def ph(name, x, y, w=560, rot=0, z=2):
+    return (f'<div class="ph" style="left:{x}px;top:{y}px;transform:rotate({rot}deg);z-index:{z}">'
+            f'<img src="out/screens/{name}.png" width="{w}" height="{w*844/390:.0f}"></div>')
+
+def fr(src, x, y, w, h, pos="center", z=1, pad=28, rot=0):
+    return (f'<div class="frame" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;padding:{pad}px;z-index:{z};transform:rotate({rot}deg)">'
+            f'<img src="img/{src}" style="object-position:{pos}"></div>')
+
+def lbl(x, y, tag, title, text, w=440, z=3):
+    return f'<div class="lbl" style="left:{x}px;top:{y}px;width:{w}px;z-index:{z}"><i>{tag}</i><b>{title}</b>{text}</div>'
+
+def txt(x, y, w, html, z=2):
+    return f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;z-index:{z}">{html}</div>'
+
+# 01 cover -------------------------------------------------------------------
+def b01():
+    return board(1, "Opening", f'''
+{txt(160, 250, 1400, f"""<div style="display:flex;align-items:center;gap:30px">{mark(110)}<span style="font:700 76px Unb;letter-spacing:-.05em">magicai</span></div>
+<div class="h1" style="margin-top:110px;font-size:176px">Ideas in.<br>Campaigns<br><span style="color:{V}">out.</span></div>
+<p class="lead" style="margin-top:56px;width:1150px">Product and brand design for an AI creative studio that turns a sentence into images a small brand can actually launch with: briefed, refined, resized and kept.</p>
+<div style="display:flex;gap:16px;margin-top:60px">{''.join(f'<span class="chipb">{t}</span>' for t in ('24 screens', 'Brief → image → refine → export', 'iOS concept'))}</div>""")}
+{fr("hero-night.jpg", 1700, 190, 1000, 1500, "50% 40%", 1, 34)}
+{ph("S14-final", 2440, 720, 520, 0, 3)}
+{lbl(1700, 1730, "Artwork 01", "After Rain, at night", "Hero image for a fictional fragrance launch, made and refined inside the app. Frosted glass, jasmine, a violet sky.", 680)}
+<span style="position:absolute;left:1580px;top:180px;width:90px;height:90px;border-radius:50%;background:{VE}"></span>
+<span style="position:absolute;left:2880px;top:150px;width:170px;height:170px;border-radius:44px;background:{I};transform:rotate(14deg)"></span>
+''', 2100)
+
+# 02 problem -----------------------------------------------------------------
+def b02():
+    probs = [("Prompts are guesswork", "Ananya knows the feeling she wants, not the words an image model needs. Ten tries in, she has ten unrelated pictures.", P),
+             ("Every edit starts over", "Asking for a darker sky regenerates the whole picture, and the bottle she spent an hour getting right changes shape.", I),
+             ("Sizes break the image", "A post, a story and a banner need three crops. Stretching or cropping cuts the product in half.", "#FFD9CE")]
+    cards = "".join(f'''<div style="position:absolute;left:{160+k*640}px;top:1090px;width:600px;height:520px;border-radius:40px;background:{c};padding:48px">
+<span class="num" style="background:{K}">{k+1}</span><div class="h3" style="font-size:44px;margin-top:36px">{t}</div><p style="font:500 30px/1.5 Man;margin-top:22px;color:#3a3452">{d}</p></div>''' for k, (t, d, c) in enumerate(probs))
+    return board(2, "The visitor", f'''
+{txt(160, 220, 1900, f"""<div class="k">Who this is for</div><div class="h2" style="margin-top:34px">Ananya launches a perfume in four weeks. She has no photographer and no studio.</div>
+<p class="lead" style="margin-top:44px;width:1700px">She runs After Rain, a two-person fragrance brand in Pune. She needs a hero image, stories and a website banner that all look like the same campaign, and like the bottle she actually sells.</p>""")}
+{cards}
+{ph("S05-chat-brief", 2280, 260, 560, 4)}
+{lbl(2280, 1560, "Screen 05", "It starts with a conversation", "Three questions turn a vague idea into a usable brief.", 620)}
+''', 1900)
+
+# 03 identity ------------------------------------------------------------------
+def b03():
+    pal = [("Studio White", W, K, "#F8F7FF", "Walls, canvas"), ("Carbon Violet", K, "#fff", "#1B1730", "Type, dark rooms"), ("Electric Violet", V, "#fff", "#6B4EFF", "Actions, focus"),
+           ("Periwinkle", P, K, "#BDB0FF", "Selection"), ("Vermilion", VE, "#fff", "#FF714D", "Finals, warmth"), ("Ice Blue", I, K, "#CDEBFF", "Calm notes")]
+    sw = "".join(f'<div style="position:absolute;left:{160+k*480}px;top:1260px;width:450px;height:420px;border-radius:36px;background:{b};color:{c};padding:38px;box-shadow:0 0 0 2px {L}">'
+                 f'<div style="font:700 34px Man">{n}</div><div style="font:600 26px Man;opacity:.75;margin-top:6px">{hx}</div><div style="position:absolute;left:38px;bottom:36px;font:600 24px Man;opacity:.75">{u}</div></div>' for k, (n, b, c, hx, u) in enumerate(pal))
+    return board(3, "Identity", f'''
+{txt(160, 220, 1300, f"""<div class="k">The mark</div><div class="h2" style="margin-top:34px">A crown of peaks, and one warm dot.</div>
+<p class="lead" style="margin-top:40px;width:1200px">The M reads as hills, a crown or a waveform: a place where ideas rise. The vermilion dot is the spark that marks every finished piece in the app.</p>""")}
+<div style="position:absolute;left:1560px;top:220px;width:700px;height:860px;border-radius:48px;background:{K};display:grid;place-items:center">{mark(380)}</div>
+<div style="position:absolute;left:2320px;top:220px;width:720px;height:410px;border-radius:48px;background:#fff;box-shadow:0 0 0 2px {L};display:grid;place-items:center">{logo(110)}</div>
+<div style="position:absolute;left:2320px;top:670px;width:720px;height:410px;border-radius:48px;background:#fff;box-shadow:0 0 0 2px {L};padding:44px">
+ <div style="font:700 92px/1 Unb;letter-spacing:-.05em">Aa</div><div style="font:600 26px Man;margin-top:20px">Unbounded · display</div>
+ <div style="font:500 58px/1 Man;margin-top:34px">Aa Bb 0123</div><div style="font:600 26px Man;margin-top:16px;color:{M}">Manrope · interface</div></div>
+{sw}''', 1860)
+
+# 04 the journey (signature) ----------------------------------------------------
+def b04():
+    s = "".join(fr(f, 160 + (k % 2) * 330, 760 + (k // 2) * 330, 300, 300, pad=14) for k, f in enumerate(["st-photo.jpg", "st-clay.jpg", "st-water.jpg", "st-riso.jpg"]))
+    d = "".join(fr(f, 940 + (k % 2) * 330, 760 + (k // 2) * 330, 300, 300, pad=14, z=2 if f == "d3.jpg" else 1) for k, f in enumerate(["d1.jpg", "d2.jpg", "d3.jpg", "d4.jpg"]))
+    hi = f'<div style="position:absolute;left:926px;top:1076px;width:328px;height:328px;border:8px solid {VE};border-radius:6px;z-index:3"></div>'
+    arrow = lambda x: f'<svg style="position:absolute;left:{x}px;top:1010px" width="90" height="60" viewBox="0 0 90 60"><path d="M4 30h76M58 8l22 22-22 22" fill="none" stroke="{V}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    mask = f'<div style="position:absolute;left:1760px;top:760px;width:560px;height:840px;z-index:2;pointer-events:none"><div style="position:absolute;left:28px;right:28px;top:28px;height:330px;background:rgba(107,78,255,.42);border-radius:0 0 50% 50%/0 0 30% 30%;border-bottom:5px dashed #fff"></div></div>'
+    steps = [(160, "1 · Look", "Same prompt, four styles"), (940, "2 · Draft", "Four takes, number 3 wins"), (1760, "3 · Refine", "Brush only the sky"), (2420, "4 · Final", "One credit later")]
+    st = "".join(f'<div style="position:absolute;left:{x}px;top:640px;font:700 30px Man;letter-spacing:.04em"><span style="color:{VE}">{a}</span><span style="color:{M};font-weight:500;margin-left:14px">{b}</span></div>' for x, a, b in steps)
+    return board(4, "The After Rain series", f'''
+{txt(160, 210, 2200, f"""<div class="k">The centrepiece</div><div class="h2" style="margin-top:30px">One sentence. Four rooms. One campaign.</div>
+<div style="margin-top:44px;display:inline-flex;gap:20px;align-items:center;background:#fff;border-radius:28px;padding:26px 36px;box-shadow:0 0 0 2px {L};font:500 34px/1.4 Man">
+<span style="color:{V};font-weight:800">Brief</span>“A frosted glass perfume on wet stone at dusk, jasmine petals, calm and fresh.”</div>""")}
+{st}{s}{arrow(810)}{d}{hi}{arrow(1630)}
+{fr("hero-day.jpg", 1760, 760, 560, 840, "50% 30%")}{mask}{arrow(2320)}
+{fr("hero-night.jpg", 2420, 760, 620, 930, "50% 30%", 1)}
+<span style="position:absolute;left:2960px;top:730px;z-index:4" class="num">★</span>
+{lbl(160, 1460, "Artworks 02–09", "Explore before committing", "Each style costs one credit. Ananya sees the idea in four languages before spending time on one.", 600)}
+{lbl(940, 1460, "Artwork 10", "Draft 3", "Picked because it matched every line of the brief: petals, rain on glass, no people.", 600)}
+{lbl(1760, 1660, "Artworks 11–12", "Change the sky, keep the bottle", "The brush limits the edit, so the product never drifts.", 560)}
+{lbl(2420, 1740, "Artwork 13", "Final, V3", "Exported as post, story and banner.", 620)}
+''', 2080)
+
+# 05 first minutes ----------------------------------------------------------------
+def b05():
+    return board(5, "First five minutes", f'''
+{txt(160, 220, 1300, f"""<div class="k">Onboarding</div><div class="h2" style="margin-top:34px">Two questions, then straight to making.</div>
+<p class="lead" style="margin-top:40px;width:1220px">No tour, no wall of features. MagicAI asks what you're making and for your brand kit, so the first image already uses your colours and your real product.</p>""")}
+{ph("S01-welcome", 160, 760, 520, -3)}{ph("S02-goal", 800, 700, 520, 0)}{ph("S03-brand-kit", 1440, 640, 520, 3)}
+{lbl(2160, 760, "Screen 01", "A promise in one line", "Real outputs on the welcome screen, not stock gradients or robots.", 840)}
+{lbl(2160, 1010, "Screen 02", "Intent, not settings", "The goal decides which templates and starting prompts appear first. It can be changed later.", 840)}
+{lbl(2160, 1290, "Screen 03 · optional", "A brand kit that does real work", "Colours, name and a product photo. The photo becomes a reference so the bottle stays accurate in every image.", 840)}
+''', 2080)
+
+# 06 studio and brief ----------------------------------------------------------------
+def b06():
+    return board(6, "Studio and brief", f'''
+{ph("S04-studio", 160, 300, 560, -2)}{ph("S05-chat-brief", 840, 240, 560, 0)}{ph("S06-brief-card", 1520, 300, 560, 2)}
+{txt(2240, 300, 800, f"""<div class="k">Brief assistant</div><div class="h3" style="margin-top:30px;font-size:64px">The chat writes the brief, not the picture.</div>
+<p class="lead" style="margin-top:34px;font-size:34px">Instead of a blank prompt box, Ananya chats for two minutes. The assistant asks only what changes the image: mood, light, people.</p>""")}
+{lbl(2240, 1050, "Screen 06", "A brief she can read and edit", "Product, feeling, scene, what to avoid, palette and sizes. It stays attached to the project and feeds every image.", 800)}
+{lbl(2240, 1350, "Screen 04", "The studio picks up where she stopped", "Project progress and credits are visible without opening anything.", 800)}
+''', 1860, "peri")
+
+# 07 choose a look ----------------------------------------------------------------
+def b07():
+    return board(7, "Choose a look", f'''
+{txt(160, 220, 2600, f"""<div class="k">Create</div><div class="h2" style="margin-top:34px">See the idea in four styles<br>before you commit.</div>""")}
+{ph("S07-create", 160, 620, 560, -2)}{ph("S08-choose-look", 840, 580, 560, 2)}
+{fr("st-photo.jpg", 1640, 640, 640, 640, z=1)}{fr("st-riso.jpg", 2380, 640, 640, 640, z=1)}
+{fr("st-clay.jpg", 1640, 1380, 400, 400, z=1, pad=18)}{fr("st-water.jpg", 2120, 1380, 400, 400, z=1, pad=18)}
+{lbl(2600, 1300, "Artworks 02–05", "Same words, four languages", "Photographic, soft clay 3D, watercolour and risograph from one prompt.", 440)}
+{lbl(2600, 1600, "Screen 07", "Prompt from the brief", "Key words are highlighted; the cost is on the button.", 440)}
+''', 2000)
+
+# 08 honest generation ----------------------------------------------------------------
+def b08():
+    return board(8, "While it works", f'''
+{txt(160, 220, 1260, f"""<div class="k">Generation</div><div class="h2" style="margin-top:34px">Waiting you can trust.</div>
+<p class="lead" style="margin-top:40px">Previews sharpen as each draft forms, steps are named, and the time left is honest. Cancel and every credit comes back.</p>
+<p class="lead" style="margin-top:30px">When drafts land, each is checked against the brief, so choosing is about taste, not about spotting mistakes.</p>""")}
+{ph("S09-generating", 1500, 260, 600, -2)}{ph("S10-drafts", 2240, 340, 600, 2)}
+{lbl(160, 1080, "Screen 09", "Named steps, real progress", "Composition, light and glass, fine detail. Percentages per draft.", 560)}
+{lbl(780, 1080, "Screen 10", "Checked against the brief", "Jasmine, rain on glass, no people: three ticks for draft 3.", 560)}
+''', 1820, "dark")
+
+# 09 refine ----------------------------------------------------------------
+def b09():
+    split = (f'<div class="frame" style="left:1440px;top:640px;width:880px;height:1240px;padding:30px;z-index:1"><div style="position:relative;width:100%;height:100%;overflow:hidden">'
+             f'<img src="img/hero-day.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%">'
+             f'<div style="position:absolute;inset:0;clip-path:inset(0 0 0 50%)"><img src="img/hero-night.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%"></div>'
+             f'<div style="position:absolute;top:0;bottom:0;left:50%;width:6px;margin-left:-3px;background:#fff"></div>'
+             f'<span style="position:absolute;left:24px;top:24px;font:700 28px Man;background:#fff;padding:12px 20px;border-radius:999px">V2 · Dusk</span>'
+             f'<span style="position:absolute;right:24px;top:24px;font:700 28px Man;background:{V};color:#fff;padding:12px 20px;border-radius:999px">V3 · Night violet</span></div></div>')
+    return board(9, "Refine, don't restart", f'''
+{txt(160, 220, 1200, f"""<div class="k">Refine</div><div class="h2" style="margin-top:34px">Brush the sky.<br>Keep the bottle.</div>
+<p class="lead" style="margin-top:40px">The single biggest frustration with image tools is that every change redraws everything. In MagicAI an edit only touches what you brush.</p>""")}
+{ph("S11-refine", 160, 900, 540, -2)}{ph("S12-compare", 800, 820, 540, 2)}
+{split}
+{txt(2420, 660, 620, f"""<div class="lbl" style="position:relative;width:620px"><i>Artworks 11–12</i><b>The edit, side by side</b>Drag the handle to compare. Bottle, collar, petals and stone are identical; only the sky changed.</div>
+<div style="margin-top:30px;border-radius:36px;background:{K};color:#fff;padding:40px"><div style="font:700 92px Unb;letter-spacing:-.05em;color:{VE}">1</div>
+<div style="font:600 30px/1.45 Man;margin-top:10px">credit for the edit, instead of 4 for a whole new set of drafts.</div></div>""")}
+''', 2220)
+
+# 10 versions ----------------------------------------------------------------
+def b10():
+    nodes = [("d3.jpg", "V1", "Draft 3", 1440, 760, "50% 50%", ""), ("hero-day.jpg", "V2", "Dusk", 1980, 760, "50% 30%", ""),
+             ("hero-night.jpg", "V3", "Night violet · current", 2520, 760, "50% 30%", ""), ("hero-day.jpg", "V2b", "Warmer light · kept", 1980, 1320, "50% 30%", "filter:sepia(.35) saturate(1.2)")]
+    nd = "".join(f'''<div style="position:absolute;left:{x}px;top:{y}px;width:420px;z-index:2"><div class="frame" style="position:relative;width:420px;height:420px;padding:18px;{f"box-shadow:0 0 0 8px {V}" if t=="V3" else ""}"><img src="img/{s}" style="object-position:{pos};{fl}"></div>
+<div style="font:700 34px Man;margin-top:24px"><span style="color:{V}">{t}</span> · {d}</div></div>''' for s, t, d, x, y, pos, fl in nodes)
+    lines = (f'<svg style="position:absolute;left:0;top:0;z-index:1" width="3200" height="1900"><g fill="none" stroke="{P}" stroke-width="6" stroke-linecap="round">'
+             f'<path d="M1860 970H1980"/><path d="M2400 970H2520"/><path d="M1650 1180V1530H1980"/></g></svg>')
+    return board(10, "Every idea kept", f'''
+{txt(160, 220, 1180, f"""<div class="k">Versions</div><div class="h2" style="margin-top:34px">Nothing is ever overwritten.</div>
+<p class="lead" style="margin-top:40px">Every edit becomes a version and any version can branch. Ananya tried warmer light, didn't like it, and lost nothing.</p>""")}
+{ph("S13-versions", 300, 720, 520, -2)}{lines}{nd}
+''', 2000, "ice")
+
+# 11 every channel ----------------------------------------------------------------
+def b11():
+    return board(11, "Every channel", f'''
+{txt(160, 220, 1700, f"""<div class="k">Export</div><div class="h2" style="margin-top:34px">One image, three formats, no cut-off bottles.</div>""")}
+{ph("S15-export", 160, 640, 560, -2)}
+{fr("banner.jpg", 880, 640, 1500, 844, "50% 50%", 1, 26)}
+{fr("hero-night.jpg", 2460, 640, 580, 725, "50% 40%", 1, 22)}
+{fr("hero-night.jpg", 2460, 1440, 290, 516, "50% 40%", 1, 16)}
+{lbl(880, 1580, "Artwork 14 · Banner 16:9", "Extended, not stretched", "The stone and sky are extended at the sides for 2 credits. The bottle itself is never redrawn.", 700)}
+{lbl(1640, 1580, "Artworks 15–16", "Post 4:5 and story 9:16", "Smart crops keep the product centred. All three download together as PNG or JPG.", 740)}
+{lbl(2800, 1440, "Sizes", "Post · Story · Banner", "1080 × 1350<br>1080 × 1920<br>1920 × 1080", 240)}
+''', 2160)
+
+# 12 finish and review ----------------------------------------------------------------
+def b12():
+    return board(12, "Finish and review", f'''
+{ph("S14-final", 160, 260, 600, -2)}{ph("S16-review", 900, 340, 600, 2)}
+{txt(1720, 300, 1320, f"""<div class="k">Final and review</div><div class="h2" style="margin-top:34px;font-size:96px">Ready to share, honest about how it was made.</div>
+<p class="lead" style="margin-top:40px">Finals carry content credentials and a clear commercial-use note. A review link lets Kabir, her designer, comment on the exact spot.</p>""")}
+{lbl(1720, 1180, "Screen 16", "AI that knows its weak spot", "Text inside generated images often comes out misspelled. When Kabir asks for the brand name, MagicAI suggests an editable text layer in the brand font instead.", 1300)}
+{lbl(1720, 1470, "Screen 14", "Final means final", "Vermilion marks finished work everywhere in the app: on the image, in the project and in exports.", 1300)}
+''', 1900)
+
+# 13 projects and explore ----------------------------------------------------------------
+def b13():
+    return board(13, "Projects and explore", f'''
+{txt(160, 220, 1400, f"""<div class="k">Library</div><div class="h2" style="margin-top:34px">Not only perfume.</div>
+<p class="lead" style="margin-top:40px;width:1300px">Projects keep briefs, brand kits and versions together. Explore offers starting points that already work for packaging, product, illustration and characters.</p>""")}
+{ph("S17-projects", 160, 780, 520, -2)}{ph("S18-project", 800, 740, 520, 0)}{ph("S19-explore", 1440, 780, 520, 2)}
+{fr("r-sweets.jpg", 2160, 220, 420, 420, pad=18)}{fr("r-cafe.jpg", 2640, 220, 420, 420, pad=18)}
+{fr("r-robot.jpg", 2160, 700, 420, 420, pad=18)}{fr("r-mug.jpg", 2640, 700, 420, 420, pad=18)}
+{lbl(2160, 1200, "Artworks 17–20", "Four other projects", "A Diwali sweets box, a café illustration, a ceramics packshot and a clay mascot for a children's book.", 900)}
+''', 2120)
+
+# 14 honest by design ----------------------------------------------------------------
+def b14():
+    names = ["S20-credits", "S21-privacy", "S22-blocked", "S23-offline", "S24-empty"]
+    labels = [("Credits", "What costs what, before you spend it. Failed images are refunded."), ("Privacy", "Uploads never train models. You own your outputs."),
+              ("Limits", "No copying living artists by name. Nothing charged, better prompts offered."), ("Offline", "Prompt saved, credits returned, retry when back."),
+              ("Empty", "Three clear ways to start, not a blank screen.")]
+    p = "".join(ph(n, 160 + k * 590, 620, 500, 0) for k, n in enumerate(names))
+    lb = "".join(lbl(160 + k * 590, 1800, f"Screen {20+k}", t, d, 532) for k, (t, d) in enumerate(labels))
+    return board(14, "Honest by design", f'''
+{txt(160, 220, 2400, f"""<div class="k">Trust and edge cases</div><div class="h2" style="margin-top:34px">The rooms most AI apps skip.</div>""")}
+{p}{lb}''', 2240, "dark")
+
+# 15 closing ----------------------------------------------------------------
+def b15():
+    return board(15, "Exit", f'''
+<div class="frame" style="left:1960px;top:190px;width:1080px;height:1420px;padding:30px;background:#2A2447;box-shadow:0 0 0 2px #3a3260,0 70px 120px -20px rgba(0,0,0,.6)"><img src="img/hero-day.jpg" style="object-position:50% 30%"></div>
+<span style="position:absolute;left:1880px;top:150px;width:110px;height:110px;border-radius:50%;background:#FF714D"></span>
+{txt(160, 300, 1500, f"""<div style="display:flex;align-items:center;gap:28px">{mark(96)}<span style="font:700 64px Unb;letter-spacing:-.05em;color:#fff">magicai</span></div>
+<div class="h1" style="color:#fff;margin-top:90px">Thanks for<br>visiting.</div>
+<p class="lead" style="color:#CFC8EA;margin-top:50px;width:1200px">MagicAI is a concept by Purnananda Mishra: product strategy, brand identity, interface design and art direction for 24 screens and 15 boards.</p>
+<div style="margin-top:60px;display:flex;gap:16px">{''.join(f'<span class="chipb" style="background:rgba(255,255,255,.12);color:#fff;box-shadow:none">{t}</span>' for t in ('Unbounded + Manrope', 'Studio White · Electric Violet · Vermilion', 'Concept only'))}</div>""", 3)}
+''', 1800, "dark")
+
+BOARDS = [(f"{k+1:02d}-{n}", f) for k, (n, f) in enumerate([
+    ("cover", b01), ("the-visitor", b02), ("identity", b03), ("after-rain-series", b04), ("first-minutes", b05), ("studio-and-brief", b06),
+    ("choose-a-look", b07), ("while-it-works", b08), ("refine", b09), ("versions", b10), ("every-channel", b11), ("finish-and-review", b12),
+    ("projects-and-explore", b13), ("honest-by-design", b14), ("thank-you", b15)])]
