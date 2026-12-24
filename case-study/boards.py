@@ -162,12 +162,16 @@ def b07():
 def b08():
     return board(8, "While it works", f'''
 {txt(160, 220, 1260, f"""<div class="k">Generation</div><div class="h2" style="margin-top:34px">Waiting you can trust.</div>
-<p class="lead" style="margin-top:40px">Previews sharpen as each draft forms, steps are named, and the time left is honest. Cancel and every credit comes back.</p>
+<p class="lead" style="margin-top:40px">Previews sharpen as each draft forms, steps are named, and the time left is honest. Cancel before a draft finishes and its credit comes back.</p>
 <p class="lead" style="margin-top:30px">When drafts land, each is checked against the brief, so choosing is about taste, not about spotting mistakes.</p>""")}
 {ph("S09-generating", 1500, 260, 600, -2)}{ph("S10-drafts", 2240, 340, 600, 2)}
 {lbl(160, 1080, "Screen 09", "Named steps, real progress", "Composition, light and glass, fine detail. Percentages per draft.", 560)}
 {lbl(780, 1080, "Screen 10", "Checked against the brief", "Jasmine, rain on glass, no people: three ticks for draft 3.", 560)}
-''', 1820, "dark")
+<div style="position:absolute;left:160px;top:1400px;width:1180px;border-radius:36px;background:#241E40;box-shadow:0 0 0 1px #3a3260;padding:36px 40px">
+ <div style="font:600 24px Man;letter-spacing:.12em;text-transform:uppercase;color:{P}">The whole After Rain campaign</div>
+ <div style="display:flex;align-items:baseline;gap:22px;margin-top:14px"><span style="font:700 84px Unb;letter-spacing:-.05em;color:{VE}">7</span><span style="font:600 34px Man;color:#fff">credits ≈ ₹17 on Plus</span></div>
+ <div style="font:500 28px/1.5 Man;color:#B9B2D8;margin-top:8px">4 drafts · 1 brush edit · 2 to extend the banner. Brief, style previews and standard exports are free.</div></div>
+''', 1900, "dark")
 
 # 09 refine ----------------------------------------------------------------
 def b09():
@@ -180,15 +184,16 @@ def b09():
     tag = lambda t, c, col: f'<span style="position:absolute;left:24px;bottom:24px;font:700 26px Man;background:{c};color:{col};padding:10px 18px;border-radius:999px">{t}</span>'
     return board(9, "Refine, don't restart", f'''
 {txt(160, 220, 1200, f"""<div class="k">Refine</div><div class="h2" style="margin-top:34px">Brush the sky.<br>Keep the bottle.</div>
-<p class="lead" style="margin-top:40px">The biggest frustration with image tools is that every change redraws everything. In MagicAI an edit only touches what you brush, and Protect product copies the bottle back from the original pixels afterwards.</p>""")}
+<p class="lead" style="margin-top:40px">The biggest frustration with image tools is that every change redraws everything. In MagicAI you brush what should change, and protected product pixels are preserved from the selected version.</p>""")}
 {ph("S11-refine", 160, 1000, 540, -2)}{ph("S12-compare", 800, 920, 540, 2)}
 {split}
 {txt(2420, 660, 620, f"""<div class="lbl" style="position:relative;width:620px"><i>Artworks 11–12</i><b>The edit, side by side</b>Drag the handle to compare. The sky changed; the protected bottle did not.</div>
 <div style="margin-top:30px;border-radius:36px;background:{K};color:#fff;padding:40px"><div style="font:700 92px Unb;letter-spacing:-.05em;color:{VE}">1</div>
-<div style="font:600 32px/1.45 Man;margin-top:10px">credit for the edit, instead of 4 for a whole new set of drafts.</div></div>""")}
-{frh(f'<div style="position:relative;width:100%;height:100%"><img src="img/crop-v2.jpg">{tag("V2 · cap and collar", "#fff", K)}</div>', 1440, 1960, 600, 600, 24)}
-{frh(f'<div style="position:relative;width:100%;height:100%"><img src="img/crop-v3.jpg">{tag("V3 · after the edit", V, "#fff")}</div>', 2100, 1960, 600, 600, 24)}
-{lbl(2760, 1960, "Close-up", "Same cap, same drops", "Enlarged 2× from both versions.", 280)}
+<div style="font:600 32px/1.45 Man;margin-top:10px">credit for the edit, instead of 4 for a whole new set of drafts.</div></div>
+<div class="lbl" style="position:relative;width:620px;margin-top:30px"><i>Close-ups · 2.5×</i><b>Same cap, clean edge</b>Cap and collar from both versions, and the bottle's outline against the new night sky.</div>""")}
+{frh(f'<div style="position:relative;width:100%;height:100%"><img src="img/crop-v2.jpg">{tag("V2 · cap and collar", "#fff", K)}</div>', 1440, 1960, 520, 520, 22)}
+{frh(f'<div style="position:relative;width:100%;height:100%"><img src="img/crop-v3.jpg">{tag("V3 · same cap", V, "#fff")}</div>', 1990, 1960, 520, 520, 22)}
+{frh(f'<div style="position:relative;width:100%;height:100%"><img src="img/crop-edge.jpg">{tag("V3 · edge on new sky", V, "#fff")}</div>', 2540, 1960, 500, 520, 22)}
 ''', 2720)
 
 # 10 versions ----------------------------------------------------------------
@@ -209,14 +214,15 @@ def b10():
 def b11():
     return board(11, "Every channel", f'''
 {txt(160, 220, 2200, f"""<div class="k">Export</div><div class="h2" style="margin-top:34px">One image, three finished ads.</div>""")}
-{ph("S15-export", 160, 640, 560, -2)}
-{frh(ad(1448, 792, "banner.jpg", "50% 50%", .78), 880, 640, 1500, 844, 26)}
-{frh(ad(536, 671), 2460, 640, 580, 715, 22)}
-{frh(ad(258, 459, sc=1.15), 2460, 1420, 290, 491, 16)}
-{lbl(880, 1580, "Artwork 14 · Banner 16:9 · 1920 × 1080", "Extended, then protected", "Stone and sky are extended at the sides for 2 credits; the bottle is pasted back from V3.", 740)}
-{lbl(1660, 1580, "Artworks 15–16 · 4:5 and 9:16", "Type stays a layer", "Wordmark and headline are live text in the brand font, never generated pixels.", 720)}
-{lbl(2790, 1420, "Free", "Standard sizes", "Only extending costs credits.", 250)}
-''', 2160)
+{ph("S15-export", 160, 600, 560, -2)}
+{frh(ad(576, 1024, sc=1.55, align="center", pos="50% 40%"), 880, 560, 620, 1068, 22)}
+{frh(ad(824, 1030, sc=1.05), 1580, 560, 880, 1086, 28)}
+{lbl(2540, 560, "Artwork 15 · Story 9:16", "Centred for thumbs", "Wordmark and headline re-set in the middle, clear of the reply bar.", 500)}
+{lbl(2540, 900, "Artwork 16 · Post 4:5", "Left-aligned, editorial", "Headline sits on the dark stone, product untouched.", 500)}
+{lbl(2540, 1220, "Free", "Standard sizes", "Only extending to a wider frame costs credits.", 500)}
+{frh(ad(1544, 868, "banner.jpg", "50% 50%", .82), 880, 1760, 1600, 924, 28)}
+{lbl(2540, 1760, "Artwork 14 · Banner 16:9 · 1920 × 1080", "Extended, then protected", "Stone and sky are extended at the sides for 2 credits; the bottle is pasted back from V3. Type is live text in the brand font, never generated pixels.", 500)}
+''', 2840)
 
 # 12 finish and review ----------------------------------------------------------------
 def b12():

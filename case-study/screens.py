@@ -337,7 +337,7 @@ def s19():
   <div class="row"><span style="font:700 11px Man;letter-spacing:.1em;text-transform:uppercase;color:#A9A2C8">This month</span>{pill("Resets 1 Jan", "rgba(255,255,255,.12)", "#fff")}</div>
   <div style="display:flex;align-items:baseline;gap:8px;margin-top:10px"><span class="u" style="font:700 44px Unb;letter-spacing:-.04em">79</span><span style="font:600 15px Man;color:#A9A2C8">of 200 left</span></div>
   <div style="height:8px;border-radius:4px;background:#352d57;margin-top:12px;overflow:hidden"><i style="display:block;width:39.5%;height:100%;background:linear-gradient(90deg,{V},{P})"></i></div>
-  <div style="font:500 12.5px Man;color:#A9A2C8;margin-top:10px">About 11 more sessions like After Rain (7 credits each)</div></div>
+  <div style="font:500 12.5px Man;color:#A9A2C8;margin-top:10px">About 11 more campaigns like After Rain (7 credits ≈ ₹17 each)</div></div>
  <div class="card" style="padding:4px 14px"><div class="lab" style="padding:10px 0 2px">What costs what</div>{r}</div>
  <div class="note p" style="font-size:12px">{ic("undo",18,V)}<span>Cancel before an image finishes, or if it fails on our side, and its credit returns within a minute.</span></div></div>
 <div style="padding:10px 18px 34px"><div class="btn w">Plus · ₹499/month · Manage</div></div>''')
@@ -351,6 +351,7 @@ def s20():
     return screen(f'''
 {top("Privacy & rights", "Applies to every project")}
 <div class="body"><div class="card" style="padding:2px 16px">{rows}</div>
+ <div class="card row" style="padding:12px 16px"><div><div style="font:700 14px Man;color:{VE}">Delete uploaded references now</div><div class="mu" style="font:500 11.5px/1.4 Man;margin-top:2px">Generated images and versions stay until you delete the project</div></div>{ic("chev",18,VE,2.2)}</div>
  <div class="card" style="background:{I};border-color:{I};padding:14px 16px"><div style="display:flex;gap:10px">{ic("check",20,K,2.2)}<div><div style="font:700 14px Man">You own what you make</div>
   <div style="font:500 12.5px/1.5 Man;margin-top:3px">Commercial use is included on Plus. You need the rights to any logo, product photo or reference you upload.</div></div></div></div></div>''', "You")
 
@@ -396,7 +397,7 @@ def ad(w, h, src="hero-night.jpg", pos="50% 40%", sc=1.0, align="left"):
     return (f'<div style="position:relative;width:{w}px;height:{h}px;overflow:hidden;background:#1B1730">'
             f'<img src="img/{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{pos}">'
             f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,40,.55) 0%,rgba(20,16,40,0) 26%,rgba(20,16,40,0) 58%,rgba(20,16,40,.82) 100%)"></div>'
-            f'<div style="position:absolute;left:{70*u:.0f}px;top:{64*u:.0f}px;color:#F4F1EC;font:700 {30*u:.0f}px Man;letter-spacing:.42em">AFTER RAIN</div>'
+            f'<div style="position:absolute;left:{70*u:.0f}px;right:{70*u:.0f}px;top:{64*u:.0f}px;color:#F4F1EC;font:700 {30*u:.0f}px Man;letter-spacing:.42em;text-align:{align}">AFTER RAIN</div>'
             f'<div style="position:absolute;left:{70*u:.0f}px;right:{70*u:.0f}px;bottom:{70*u:.0f}px;color:#F4F1EC;text-align:{align}">'
             f'<div style="font:500 {78*u:.0f}px/1.08 Man;letter-spacing:-.025em">The minute<br>after the storm.</div>'
             f'<div style="font:500 {28*u:.0f}px Man;margin-top:{24*u:.0f}px;opacity:.85;letter-spacing:.04em">Eau de parfum · 50 ml · from 12 January</div></div></div>')
