@@ -22,7 +22,7 @@ CRED = lambda n=86: pill(f"{n} credits", C["soft"], V, "bolt")
 
 # ---------------------------------------------------------------- onboarding
 def s01():
-    tiles = [("r-cafe.jpg", -8, 10, 30, 190), ("st-clay.jpg", 6, 190, 0, 170), ("r-sweets.jpg", 5, 20, 230, 175), ("d3.jpg", -5, 196, 210, 180)]
+    tiles = [("r-cafe.jpg", -8, 10, 30, 190), ("hz-clay.jpg", 6, 190, 0, 170), ("pt-park.jpg", 5, 20, 230, 175), ("sn1.jpg", -5, 196, 210, 180)]
     t = "".join(f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{w}px;border-radius:26px;overflow:hidden;transform:rotate({r}deg);'
                 f'box-shadow:0 18px 40px rgba(27,23,48,.18);border:5px solid #fff"><img src="img/{s}" style="width:100%;height:100%;object-fit:cover"></div>'
                 for s, r, x, y, w in tiles)
@@ -53,7 +53,7 @@ def s02():
 <div style="padding:12px 22px 40px"><div class="btn">Continue</div></div>''')
 
 def s24():
-    sw = [("#C9BCEB", "Lilac"), ("#4A4F63", "Slate"), ("#F4F1EC", "Mist"), ("#E9E3D2", "Jasmine")]
+    sw = [("#3B2A20", "Espresso"), ("#C8693C", "Terracotta"), ("#E9DCC6", "Kraft"), ("#6E7F4F", "Leaf")]
     s = "".join(f'<div style="flex:1"><div style="height:62px;border-radius:14px;background:{c};border:1px solid {L}"></div><div style="font:700 11.5px Man;margin-top:6px">{n}</div><div class="mu" style="font:500 10.5px Man">{c}</div></div>' for c, n in sw)
     return screen(f'''
 <div style="padding:8px 22px 0"><div class="row"><div class="ib">{ic("back")}</div><span class="lab">Step 2 of 2</span><span class="mu" style="font:700 13px Man;width:40px">Skip</span></div>
@@ -62,12 +62,12 @@ def s24():
 <p class="mu" style="font:500 13.5px/1.5 Man;margin-top:8px">Every image starts from your colours and product, not from zero.</p></div>
 <div class="body" style="margin-top:18px">
  <div class="card"><div class="lab">Brand</div><div class="row" style="margin-top:10px"><div style="display:flex;gap:12px;align-items:center">
-  <span style="width:48px;height:48px;border-radius:14px;background:#4A4F63;color:#F4F1EC;display:grid;place-items:center;font:600 13px Unb;letter-spacing:-.02em">AR</span>
-  <div><div style="font:700 15px Man">After Rain</div><div class="mu" style="font:500 12px Man">Fragrance · Pune</div></div></div>{ic("chev",18,M)}</div></div>
+  <span style="width:48px;height:48px;border-radius:14px;background:#3B2A20;color:#E9DCC6;display:grid;place-items:center;font:600 13px Unb;letter-spacing:-.02em">KK</span>
+  <div><div style="font:700 15px Man">Kaapi Kade</div><div class="mu" style="font:500 12px Man">Coffee roaster · Chikmagalur</div></div></div>{ic("chev",18,M)}</div></div>
  <div class="card"><div class="row"><span class="lab">Colours</span><span class="vi" style="font:700 12px Man">Pick from photo</span></div><div style="display:flex;gap:8px;margin-top:12px">{s}</div></div>
  <div class="card" style="display:flex;gap:12px;align-items:center">
-  <div style="width:66px;height:66px;border-radius:14px;overflow:hidden;flex:none"><img src="img/hero-day.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:scale(1.7)"></div>
-  <div style="flex:1"><div style="font:700 14px Man">Product photo</div><div class="mu" style="font:500 12px/1.4 Man;margin-top:2px">After Rain 50 ml · used to keep the bottle accurate</div></div>
+  <div style="width:66px;height:66px;border-radius:14px;overflow:hidden;flex:none"><img src="img/rg-coffee.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+  <div style="flex:1"><div style="font:700 14px Man">Product photo</div><div class="mu" style="font:500 12px/1.4 Man;margin-top:2px">250 g kraft bag · used to keep the bag accurate</div></div>
   {pill("Added", I, K, "check")}</div>
 </div>
 <div style="padding:12px 22px 40px"><div class="btn">Open my studio</div></div>''')
@@ -77,17 +77,17 @@ def s03():
     q = [("chat", "Write a brief", V, "#fff"), ("image", "New image", C["soft"], V), ("brush", "Edit a photo", "#FFE4DB", VE), ("upscale", "Resize", I, K)]
     qq = "".join(f'<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:7px"><span style="width:62px;height:62px;border-radius:20px;background:{b};display:grid;place-items:center">{ic(i,24,c,2)}</span><span style="font:600 11.5px Man;text-align:center">{t}</span></div>' for i, t, b, c in q)
     tm = "".join(f'<div style="width:118px;flex:none"><div style="height:118px;border-radius:18px;overflow:hidden"><img src="img/{s}" style="width:100%;height:100%;object-fit:cover"></div><div style="font:700 12px Man;margin-top:7px">{t}</div><div class="mu" style="font:500 11px Man">{d}</div></div>'
-                 for s, t, d in [("r-sweets.jpg", "Festive box", "Packaging"), ("r-cafe.jpg", "Shop at dusk", "Illustration"), ("r-mug.jpg", "Clean packshot", "Product")])
+                 for s, t, d in [("r-sweets.jpg", "Festive box", "Packaging"), ("r-cafe.jpg", "Shop at dusk", "Illustration"), ("rg-jhumka.jpg", "On velvet", "Jewellery")])
     return screen(f'''
-<div class="top"><div><div class="sub" style="margin:0">Good evening, Ananya</div><h1 class="u" style="font:700 22px Unb;letter-spacing:-.035em;margin-top:2px">Your studio</h1></div>
+<div class="top"><div><div class="sub" style="margin:0">Good evening, Arjun</div><h1 class="u" style="font:700 22px Unb;letter-spacing:-.035em;margin-top:2px">Your studio</h1></div>
 <div style="display:flex;gap:8px;align-items:center">{CRED()}<div class="ib">{ic("bell",19)}</div></div></div>
 <div class="body">
  <div style="border-radius:24px;overflow:hidden;position:relative;height:238px">
-  <img src="img/hero-night.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%">
+  <img src="img/bir.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 55%">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,23,48,0) 35%,rgba(27,23,48,.85))"></div>
   <div style="position:absolute;left:16px;right:16px;bottom:14px;color:#fff">
    <div style="font:700 10.5px Man;letter-spacing:.1em;text-transform:uppercase;opacity:.8">Continue project</div>
-   <div class="row" style="margin-top:4px"><div><div style="font:700 19px Man">After Rain · Monsoon launch</div><div style="font:500 12.5px Man;opacity:.85;margin-top:2px">3 of 5 assets final · edited 12 min ago</div></div>
+   <div class="row" style="margin-top:4px"><div><div style="font:700 19px Man">Zafraan Kitchen · Weekend menu</div><div style="font:500 12.5px Man;opacity:.85;margin-top:2px">3 of 5 assets final · edited 12 min ago</div></div>
    <span style="width:44px;height:44px;border-radius:15px;background:#fff;display:grid;place-items:center">{ic("chev",20,K,2.4)}</span></div>
    <div style="height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:12px"><i style="display:block;width:60%;height:100%;border-radius:3px;background:{VE}"></i></div>
   </div></div>
@@ -99,16 +99,16 @@ def s03():
 # ---------------------------------------------------------------- chat brief
 def s04():
     return screen(f'''
-{top("Brief assistant", "After Rain · Monsoon launch", right=f'<div class="ib">{ic("dots",20)}</div>')}
+{top("Brief assistant", "Kaapi Kade · New bag launch", right=f'<div class="ib">{ic("dots",20)}</div>')}
 <div class="body" style="gap:10px;background:#F3F1FC;padding-top:14px;padding-bottom:12px">
- <div class="bub me">I'm launching a perfume called After Rain next month. It smells like wet earth and jasmine. I need an Instagram campaign.</div>
+ <div class="bub me">I roast single-estate coffee in Chikmagalur. Our new 250 g bag launches next month and I need photos for Instagram.</div>
  <div style="display:flex;gap:8px;align-items:flex-end">{mark(28)}<div class="bub ai">Lovely idea. Three quick questions so the first images land close to what you imagine:</div></div>
  <div class="card" style="margin-left:36px;padding:12px;display:flex;flex-direction:column;gap:10px">
-  <div><div class="lab">1 · Mood</div><div style="display:flex;gap:6px;margin-top:7px"><span class="chip on">Calm</span><span class="chip">Dramatic</span><span class="chip">Playful</span></div></div>
-  <div><div class="lab">2 · Time of day</div><div style="display:flex;gap:6px;margin-top:7px"><span class="chip">Morning</span><span class="chip on">Dusk</span><span class="chip">Night</span></div></div>
-  <div><div class="lab">3 · People in the image?</div><div style="display:flex;gap:6px;margin-top:7px"><span class="chip on">No, product only</span><span class="chip">Hands only</span></div></div>
+  <div><div class="lab">1 · Mood</div><div style="display:flex;gap:6px;margin-top:7px"><span class="chip on">Warm</span><span class="chip">Bold</span><span class="chip">Minimal</span></div></div>
+  <div><div class="lab">2 · Setting</div><div style="display:flex;gap:6px;margin-top:7px"><span class="chip on">Kitchen</span><span class="chip">Café</span><span class="chip">Estate</span></div></div>
+  <div><div class="lab">3 · People in the image?</div><div style="display:flex;gap:6px;margin-top:7px"><span class="chip on">Product only</span><span class="chip">Hands pouring</span></div></div>
  </div>
- <div class="bub me">Calm, at dusk, just the bottle. Keep it feeling fresh, not dark.</div>
+ <div class="bub me">Warm morning light on a wooden board, beans spilling out. Cosy, not fancy.</div>
  <div style="display:flex;gap:8px;align-items:center;margin-left:36px" class="mu">
   <span style="display:flex;gap:4px">{"".join(f"<i style='width:7px;height:7px;border-radius:50%;background:{c}'></i>" for c in (V,P,P))}</span><span style="font:600 12.5px Man">Writing your brief…</span></div>
 </div>
@@ -117,37 +117,37 @@ def s04():
  <span style="width:38px;height:38px;border-radius:13px;background:{V};display:grid;place-items:center">{ic("send",18,"#fff",2.2)}</span></div></div>''')
 
 def s05():
-    sw = "".join(f'<i style="width:30px;height:30px;border-radius:10px;background:{c};border:1px solid {L}"></i>' for c in ("#C9BCEB", "#4A4F63", "#F4F1EC", "#E9E3D2"))
-    rows = [("Product", "After Rain eau de parfum, 50 ml frosted glass, silver collar"), ("Feeling", "Calm, fresh, the minute after a storm"),
-            ("Scene", "Wet stone at dusk, jasmine petals, soft mist"), ("Avoid", "People, text inside the image, dark or heavy shadows")]
+    sw = "".join(f'<i style="width:30px;height:30px;border-radius:10px;background:{c};border:1px solid {L}"></i>' for c in ("#3B2A20", "#C8693C", "#E9DCC6", "#6E7F4F"))
+    rows = [("Product", "Kaapi Kade single-estate coffee, 250 g kraft bag, terracotta band"), ("Feeling", "Warm, slow, the first cup of the day"),
+            ("Scene", "Wooden board, spilled beans, soft window light"), ("Avoid", "Text inside the image, branded cups, cold blue light")]
     r = "".join(f'<div class="li" style="align-items:flex-start;padding:9px 0"><span class="lab" style="width:70px;flex:none;padding-top:2px">{a}</span><span style="font:600 13px/1.45 Man">{b}</span></div>' for a, b in rows)
     return screen(f'''
-{top("Brief assistant", "After Rain · Monsoon launch", right=f'<div class="ib">{ic("dots",20)}</div>')}
+{top("Brief assistant", "Kaapi Kade · New bag launch", right=f'<div class="ib">{ic("dots",20)}</div>')}
 <div class="body" style="gap:10px;background:#F3F1FC;padding-top:14px">
  <div style="display:flex;gap:8px;align-items:flex-end">{mark(28)}<div class="bub ai">Here's the brief. Edit anything before we make images; I'll keep it for the whole project.</div></div>
  <div class="card" style="padding:0;overflow:hidden;border:2px solid {V}">
   <div style="background:{V};color:#fff;padding:14px 16px" class="row"><div><div style="font:700 10.5px Man;letter-spacing:.1em;opacity:.8;text-transform:uppercase">Campaign brief</div>
-   <div class="u" style="font:700 19px Unb;letter-spacing:-.03em;margin-top:3px">After Rain, at dusk</div></div>{ic("copy",20,"#fff")}</div>
+   <div class="u" style="font:700 19px Unb;letter-spacing:-.03em;margin-top:3px">Kaapi Kade, first light</div></div>{ic("copy",20,"#fff")}</div>
   <div style="padding:6px 16px 14px">{r}
    <div class="row" style="padding-top:10px"><span class="lab" style="width:70px">Palette</span><div style="display:flex;gap:6px;flex:1">{sw}</div></div>
    <div class="row" style="padding-top:12px"><span class="lab" style="width:70px">Sizes</span><div style="display:flex;gap:6px;flex:1"><span class="chip" style="padding:6px 9px;font-size:11.5px">Post 4:5</span><span class="chip" style="padding:6px 9px;font-size:11.5px">Story 9:16</span><span class="chip" style="padding:6px 9px;font-size:11.5px">Banner 16:9</span></div></div>
   </div></div>
- <div class="note p" style="font-size:12px">{ic("info",18,V)}<span>Uses your product photo so the bottle shape and collar stay true to the real one.</span></div>
+ <div class="note p" style="font-size:12px">{ic("info",18,V)}<span>Uses your bag photo so its shape and terracotta band stay true to the real one.</span></div>
 </div>
 <div style="padding:12px 18px 36px;background:#F3F1FC;display:flex;gap:10px"><div class="btn w" style="flex:1">Edit</div><div class="btn" style="flex:2">Create first looks {ic("chev",18,"#fff",2.4)}</div></div>''')
 
 # ---------------------------------------------------------------- create
 def s06():
     st = "".join(f'<div style="width:74px;flex:none"><div style="height:74px;border-radius:16px;overflow:hidden;{f"outline:3px solid {V};outline-offset:2px" if on else ""}"><img src="img/{s}" style="width:100%;height:100%;object-fit:cover"></div><div style="font:600 11px Man;margin-top:7px;text-align:center;{f"color:{V}" if on else ""}">{t}</div></div>'
-                 for s, t, on in [("st-photo.jpg", "Photo", True), ("st-clay.jpg", "Clay 3D", False), ("st-water.jpg", "Watercolour", False), ("st-riso.jpg", "Risograph", False)])
+                 for s, t, on in [("hz-photo.jpg", "Photo", True), ("hz-clay.jpg", "Clay 3D", False), ("hz-water.jpg", "Watercolour", False), ("hz-riso.jpg", "Risograph", False)])
     return screen(f'''
-{top("New image", "From brief · After Rain", left="x", right=CRED())}
+{top("New image", "Personal · Book cover idea", left="x", right=CRED())}
 <div class="body">
- <div class="card" style="padding:14px 16px"><div class="row"><span class="lab">Prompt</span><span style="display:flex;gap:6px">{pill("From brief", I, K, "check")}{pill("Brand kit applied", C["soft"], V, "lock")}</span></div>
-  <p style="font:500 14.5px/1.55 Man;margin-top:9px">A frosted glass perfume bottle with a silver collar on <b class="vi">wet dark stone at dusk</b>, scattered <b class="vi">jasmine petals</b>, raindrops on the glass, soft lilac mist, calm and fresh.</p>
+ <div class="card" style="padding:14px 16px"><div class="row"><span class="lab">Prompt</span><span style="display:flex;gap:6px">{pill("Personal", I, K, "user")}{pill("No brand kit", C["soft"], V)}</span></div>
+  <p style="font:500 14.5px/1.55 Man;margin-top:9px">A white horse with a flowing mane <b class="vi">galloping along the sea at sunrise</b>, <b class="vi">splashes at its hooves</b>, seen from the side, warm golden light.</p>
   <div style="display:flex;gap:8px;margin-top:12px;align-items:center;padding-top:12px;border-top:1px solid {L}">
-   <div style="width:40px;height:40px;border-radius:11px;overflow:hidden"><img src="img/hero-day.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:scale(1.7)"></div>
-   <div style="flex:1"><div style="font:700 12.5px Man">Product reference</div><div class="mu" style="font:500 11.5px Man">Keeps bottle shape · strength high</div></div>{ic("x",18,M)}</div></div>
+   <div style="width:40px;height:40px;border-radius:11px;border:2px dashed {P};display:grid;place-items:center">{ic("plus",18,V,2.2)}</div>
+   <div style="flex:1"><div style="font:700 12.5px Man">Reference image</div><div class="mu" style="font:500 11.5px Man">Optional · a sketch or photo to follow</div></div></div></div>
  <div><div class="row"><span style="font:700 15px Man">Look</span><span class="mu" style="font:600 12px Man">Swipe for 12 more</span></div><div style="display:flex;gap:12px;margin-top:10px">{st}</div></div>
  <div class="row" style="gap:10px">
   <div class="card" style="flex:1;padding:12px"><div class="lab">Ratio</div><div style="display:flex;gap:6px;margin-top:8px"><span class="chip on" style="padding:6px 10px">4:5</span><span class="chip" style="padding:6px 10px">1:1</span><span class="chip" style="padding:6px 10px">9:16</span></div></div>
@@ -156,8 +156,8 @@ def s06():
 <div style="padding:12px 18px 36px"><div class="btn">{ic("wand",20,"#fff",2)} Create 4 drafts · 4 credits</div></div>''')
 
 def s07():
-    cells = [("st-photo.jpg", "Photographic", "Real light, real glass", True), ("st-clay.jpg", "Soft clay 3D", "Playful, tactile", False),
-             ("st-water.jpg", "Watercolour", "Hand-painted, airy", False), ("st-riso.jpg", "Risograph", "Grainy, two-colour print", False)]
+    cells = [("hz-photo.jpg", "Photographic", "Real light, real water", True), ("hz-clay.jpg", "Soft clay 3D", "Playful, tactile", False),
+             ("hz-water.jpg", "Watercolour", "Hand-painted, airy", False), ("hz-riso.jpg", "Risograph", "Grainy, two-colour print", False)]
     g = "".join(f'''<div style="position:relative"><div style="height:166px;border-radius:20px;overflow:hidden;{f"outline:3px solid {V};outline-offset:3px" if on else ""}"><img src="img/{s}" style="width:100%;height:100%;object-fit:cover"></div>
 {f'<span style="position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:{V};display:grid;place-items:center">{ic("check",15,"#fff",3)}</span>' if on else ""}
 <div style="font:700 13.5px Man;margin-top:9px">{t}</div><div class="mu" style="font:500 11.5px Man">{d}</div></div>''' for s, t, d, on in cells)
@@ -170,77 +170,76 @@ def s07():
 def s08():
     tiles = "".join(f'<div style="height:212px;border-radius:20px;overflow:hidden;position:relative;background:#2a2346"><img src="img/{s}" style="width:100%;height:100%;object-fit:cover;filter:blur({b}px) saturate(.8);transform:scale(1.15);opacity:{o}">'
                     f'<span style="position:absolute;left:10px;bottom:10px;font:700 11px Man;color:#fff;background:rgba(27,23,48,.6);padding:5px 9px;border-radius:999px">{p}</span></div>'
-                    for s, b, o, p in [("d1.jpg", 6, .9, "82%"), ("d2.jpg", 10, .8, "64%"), ("d3.jpg", 5, .95, "88%"), ("d4.jpg", 14, .6, "41%")])
-    steps = [("Composition", True, False), ("Light and glass", True, False), ("Fine detail", False, True)]
+                    for s, b, o, p in [("sn1.jpg", 6, .9, "82%"), ("sn2.jpg", 10, .8, "64%"), ("sn3.jpg", 5, .95, "88%"), ("sn4.jpg", 14, .6, "41%")])
+    steps = [("Composition", True, False), ("Light and material", True, False), ("Fine detail", False, True)]
     st = "".join(f'<div class="row" style="padding:7px 0"><span style="display:flex;gap:10px;align-items:center;font:600 13.5px Man;color:{"#fff" if d or a else "#8f88b0"}">'
                  f'<span style="width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:{V if d else ("transparent")};{"border:2px solid "+VE if a else ""}">{ic("check",13,"#fff",3) if d else ""}</span>{t}</span>'
                  f'<span style="font:600 12px Man;color:#A9A2C8">{"done" if d else ("working" if a else "")}</span></div>' for t, d, a in steps)
     return screen(f'''
-{top("Creating drafts", "Photographic · 4:5 · 4 images", left="x", dark=True)}
+{top("Creating drafts", "Sneaker launch · 4 images", left="x", dark=True)}
 <div class="body"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">{tiles}</div>
  <div class="card" style="padding:12px 16px">{st}</div>
  <div class="row" style="font:600 12.5px Man;color:#A9A2C8"><span>About 9 seconds left</span><span>Cancel returns all 4 credits</span></div></div>
 <div style="padding:10px 18px 36px"><div class="btn o">Cancel</div></div>''', dark=True)
 
 def s09():
-    ds = [("d1.jpg", False), ("d2.jpg", False), ("d3.jpg", True), ("d4.jpg", False)]
+    ds = [("sn1.jpg", False), ("sn2.jpg", False), ("sn3.jpg", True), ("sn4.jpg", False)]
     g = "".join(f'<div style="position:relative;height:{232 if on else 232}px;border-radius:20px;overflow:hidden;{f"outline:3px solid {V};outline-offset:3px" if on else ""}"><img src="img/{s}" style="width:100%;height:100%;object-fit:cover">'
                 f'<span style="position:absolute;top:9px;left:9px;font:800 11px Man;background:#fff;color:{K};padding:4px 8px;border-radius:999px">{k+1}</span>'
                 f'<span style="position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:{VE if on else "rgba(255,255,255,.85)"};display:grid;place-items:center">{ic("star",15,"#fff" if on else K,2,"#fff" if on else "none")}</span></div>'
                 for k, (s, on) in enumerate(ds))
     return screen(f'''
-{top("4 drafts", "Photographic · 4:5", right=CRED(82))}
+{top("4 drafts", "Sneaker launch · 4:5", right=CRED(82))}
 <div class="body"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">{g}</div>
  <div class="card" style="padding:12px 14px"><div class="row"><span style="font:700 13.5px Man">Draft 3 against your brief</span>{pill("3 of 3", I, K)}</div>
-  <div style="display:flex;gap:6px;margin-top:9px;flex-wrap:wrap">{"".join(pill(t, C["soft"], V, "check") for t in ("Jasmine petals", "Rain on glass", "No people"))}</div></div></div>
+  <div style="display:flex;gap:6px;margin-top:9px;flex-wrap:wrap">{"".join(pill(t, C["soft"], V, "check") for t in ("Violet heel tab", "Vermilion stripe", "No logos"))}</div></div></div>
 <div style="padding:12px 18px 36px;display:flex;gap:8px"><div class="btn w" style="flex:1;font-size:14px">{ic("shuffle",18)} More like 3</div><div class="btn" style="flex:1.3;font-size:14px">{ic("brush",18,"#fff")} Refine draft 3</div></div>''')
 
 # ---------------------------------------------------------------- refine
 def s10():
     mask = (f'<svg style="position:absolute;inset:0" width="100%" height="100%" viewBox="0 0 354 352" preserveAspectRatio="none"><defs><mask id="pm">'
-            f'<rect width="354" height="352" fill="#fff"/><ellipse cx="171" cy="51" rx="74" ry="41" fill="#000"/><ellipse cx="169" cy="190" rx="98" ry="142" fill="#000"/></mask></defs>'
-            f'<path d="M0 0H354V168Q177 150 0 168Z" fill="rgba(107,78,255,.45)" mask="url(#pm)"/>'
-            f'<path d="M0 168Q177 150 354 168" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5" mask="url(#pm)"/>'
-            f'<ellipse cx="171" cy="51" rx="74" ry="41" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 4" opacity=".9"/>'
-            f'<ellipse cx="169" cy="190" rx="98" ry="142" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 4" opacity=".9"/></svg>'
-            f'<span style="position:absolute;left:276px;top:52px;width:46px;height:46px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 2px {V}"></span>')
+            f'<rect width="354" height="352" fill="#fff"/><ellipse cx="177" cy="126" rx="114" ry="112" fill="#000"/><ellipse cx="177" cy="372" rx="196" ry="132" fill="#000"/></mask></defs>'
+            f'<rect width="354" height="352" fill="rgba(107,78,255,.42)" mask="url(#pm)"/>'
+            f'<ellipse cx="177" cy="126" rx="114" ry="112" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 4" opacity=".9"/>'
+            f'<ellipse cx="177" cy="372" rx="196" ry="132" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 4" opacity=".9"/></svg>'
+            f'<span style="position:absolute;left:296px;top:40px;width:46px;height:46px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 2px {V}"></span>')
     return screen(f'''
-{top("Refine", "V2 · brush the area to change", right=f'<div class="ib">{ic("undo",19)}</div>')}
+{top("Refine", "Portrait · V1 · brush what should change", right=f'<div class="ib">{ic("undo",19)}</div>')}
 <div class="body" style="gap:10px">
- {art("hero-day.jpg", 352, 22, "50% 30%", mask + f'<span style="position:absolute;left:12px;bottom:12px">{pill("Bottle protected", "#fff", K, "lock")}</span>')}
- <div class="card row" style="padding:10px 14px"><div style="display:flex;gap:10px;align-items:center">{ic("lock",18,V,2.1)}<div><div style="font:700 13.5px Man">Protect product</div><div class="mu" style="font:500 11.5px Man">Bottle pixels are copied back from V2 after the edit</div></div></div><span class="toggle on"></span></div>
+ {art("pt-street.jpg", 352, 22, "50% 40%", mask + f'<span style="position:absolute;left:12px;bottom:12px">{pill("Person protected", "#fff", K, "lock")}</span>')}
+ <div class="card row" style="padding:10px 14px"><div style="display:flex;gap:10px;align-items:center">{ic("lock",18,V,2.1)}<div><div style="font:700 13.5px Man">Protect person</div><div class="mu" style="font:500 11.5px Man">Face and hair pixels are kept from V1</div></div></div><span class="toggle on"></span></div>
  <div style="display:flex;gap:6px"><span class="chip on">{ic("brush",15,"#fff")} Brush</span><span class="chip">{ic("eye",15)} Show mask</span><span class="chip">Size</span>
   <div style="flex:1;display:flex;align-items:center"><div style="height:5px;flex:1;border-radius:3px;background:{L};position:relative"><i style="position:absolute;left:0;width:55%;height:100%;border-radius:3px;background:{V}"></i><i style="position:absolute;left:52%;top:-6px;width:17px;height:17px;border-radius:50%;background:#fff;border:2px solid {V}"></i></div></div></div>
  <div class="card" style="padding:12px 14px"><div class="lab">Change only the brushed area</div>
-  <p style="font:600 14px/1.5 Man;margin-top:6px">Turn the sky into a deep night violet with faint warm city lights far away. Keep the bottle exactly as it is.</p></div>
+  <p style="font:600 14px/1.5 Man;margin-top:6px">Replace the busy street with a soft golden-hour park. Keep her face, hair and kurta exactly as they are.</p></div>
 </div>
 <div style="padding:10px 18px 34px"><div class="btn">{ic("wand",20,"#fff")} Apply · 1 credit</div></div>''')
 
 def s11():
     return screen(f'''
-{top("Compare", "Version 2 → Version 3")}
+{top("Compare", "Version 1 → Version 2")}
 <div class="body" style="gap:12px">
  <div style="position:relative;height:500px;border-radius:24px;overflow:hidden">
-  <img src="img/hero-day.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%">
-  <div style="position:absolute;inset:0;clip-path:inset(0 0 0 50%)"><img src="img/hero-night.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%"></div>
+  <img src="img/pt-street.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%">
+  <div style="position:absolute;inset:0;clip-path:inset(0 0 0 50%)"><img src="img/pt-park.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"></div>
   <div style="position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#fff"></div>
   <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3)">
    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{K}" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
-  <span style="position:absolute;left:12px;top:12px;font:700 11.5px Man;background:rgba(255,255,255,.9);padding:6px 10px;border-radius:999px">V2 · Dusk</span>
-  <span style="position:absolute;right:12px;top:12px;font:700 11.5px Man;background:{V};color:#fff;padding:6px 10px;border-radius:999px">V3 · Night violet</span></div>
- <div class="note p">{ic("check",18,V)}<span>Only the brushed sky changed. The protected bottle is composited back from version 2, so its shape, collar and droplets stay the same.</span></div>
+  <span style="position:absolute;left:12px;top:12px;font:700 11.5px Man;background:rgba(255,255,255,.9);padding:6px 10px;border-radius:999px">V1 · Street</span>
+  <span style="position:absolute;right:12px;top:12px;font:700 11.5px Man;background:{V};color:#fff;padding:6px 10px;border-radius:999px">V2 · Golden park</span></div>
+ <div class="note p">{ic("check",18,V)}<span>Only the brushed background changed. Her face and hair are kept from version 1. Next: one-tap filters like film or black and white.</span></div>
 </div>
-<div style="padding:10px 18px 34px;display:flex;gap:10px"><div class="btn w" style="flex:1">Keep V2</div><div class="btn" style="flex:1">Keep V3</div></div>''')
+<div style="padding:10px 18px 34px;display:flex;gap:10px"><div class="btn w" style="flex:1">Keep V1</div><div class="btn" style="flex:1">Keep V2</div></div>''')
 
 def s12():
-    vs = [("d3.jpg", "V1 · Draft 3", "Photographic draft", "50% 50%", 0, False), ("hero-day.jpg", "V2 · Dusk", "Cleaner stone, more mist", "50% 30%", 0, False),
-          ("hero-night.jpg", "V3 · Night violet", "Sky only · current", "50% 30%", 0, True), ("hero-day.jpg", "V2b · Warmer light", "Branch from V2 · not used", "50% 30%", 1, False)]
+    vs = [("in-v1.jpg", "V1 · Empty room", "Photo of the real room", "50% 50%", 0, False), ("in-v2.jpg", "V2 · Styled", "Sofa, cane chair, plants", "50% 50%", 0, False),
+          ("in-v3.jpg", "V3 · Evening", "Lamps on · current", "50% 50%", 0, True), ("in-v2b.jpg", "V2b · Terracotta", "Branch from V2 · kept", "50% 50%", 1, False)]
     rows = "".join(f'''<div style="display:flex;gap:12px;align-items:center;margin-left:{ind*34}px;position:relative">
-<div style="width:64px;height:78px;border-radius:14px;overflow:hidden;flex:none;{f"outline:3px solid {V};outline-offset:2px" if cur else ""}"><img src="img/{s}" style="width:100%;height:100%;object-fit:cover;object-position:{pos};{"filter:sepia(.35) saturate(1.2)" if ind else ""}"></div>
+<div style="width:64px;height:78px;border-radius:14px;overflow:hidden;flex:none;{f"outline:3px solid {V};outline-offset:2px" if cur else ""}"><img src="img/{s}" style="width:100%;height:100%;object-fit:cover;object-position:{pos};"></div>
 <div style="flex:1"><div style="font:700 14px Man">{t}</div><div class="mu" style="font:500 12px Man;margin-top:2px">{d}</div></div>
 {pill("Current", V, "#fff") if cur else ic("dots",18,M)}</div>''' for s, t, d, pos, ind, cur in vs)
     return screen(f'''
-{top("Versions", "After Rain · Hero image", right=f'<div class="ib">{ic("branch",19)}</div>')}
+{top("Versions", "Living room · Interior concept", right=f'<div class="ib">{ic("branch",19)}</div>')}
 <div class="body" style="gap:16px;position:relative">
  
  {rows}
@@ -251,51 +250,51 @@ def s12():
 # ---------------------------------------------------------------- finish
 def s13():
     return screen(f'''
-<div style="position:absolute;inset:0"><img src="img/hero-night.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%">
+<div style="position:absolute;inset:0"><img src="img/bir.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%">
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,23,48,.55),rgba(27,23,48,0) 22%,rgba(27,23,48,0) 58%,rgba(27,23,48,.92))"></div></div>
 <div style="position:relative;display:flex;flex-direction:column;flex:1;color:#fff">
  <div class="top"><div class="ib" style="background:rgba(255,255,255,.16);border:0">{ic("back",20,"#fff")}</div>{pill("Final", VE, "#fff", "star")}<div class="ib" style="background:rgba(255,255,255,.16);border:0">{ic("dots",20,"#fff")}</div></div>
  <div style="flex:1"></div>
  <div style="padding:0 20px">
-  <div style="font:700 11px Man;letter-spacing:.1em;text-transform:uppercase;opacity:.8">Hero image · V3</div>
-  <div class="u" style="font:700 25px/1.15 Unb;letter-spacing:-.035em;margin-top:6px">After Rain, at night</div>
+  <div style="font:700 11px Man;letter-spacing:.1em;text-transform:uppercase;opacity:.8">Zafraan Kitchen · V2</div>
+  <div class="u" style="font:700 25px/1.15 Unb;letter-spacing:-.035em;margin-top:6px">Sunday biryani</div>
   <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">{pill("2048 × 2560", "rgba(255,255,255,.16)", "#fff")}{pill("Content credentials", "rgba(255,255,255,.16)", "#fff", "check")}{pill("Commercial use", "rgba(255,255,255,.16)", "#fff", "check")}</div>
  </div>
  <div style="padding:18px 18px 36px;display:flex;gap:10px"><div class="btn w" style="flex:1;border:0">{ic("share",18)} Share</div><div class="btn" style="flex:1.4;background:{VE}">{ic("download",18,"#fff")} Export sizes</div></div>
 </div>''', style="background:#1B1730")
 
 def s14():
-    fm = [("Post", "4:5", "1080 × 1350", 92, 115, "50% 40%", "Ready"), ("Story", "9:16", "1080 × 1920", 72, 128, "50% 40%", "Ready"), ("Banner", "16:9", "1920 × 1080", 150, 84, "50% 52%", "+2 credits")]
+    fm = [("Post", "4:5", "1080 × 1350", 92, 115, "50% 50%", "Ready", "bir.jpg"), ("Story", "9:16", "1080 × 1920", 72, 128, "50% 50%", "Ready", "bir.jpg"), ("Banner", "16:9", "1920 × 1080", 150, 84, "50% 50%", "+2 credits", "bir-wide.jpg")]
     f = "".join(f'''<div class="card" style="display:flex;gap:14px;align-items:center;padding:12px">
-<div style="width:150px;height:128px;display:grid;place-items:center;background:{C["soft"]};border-radius:14px;flex:none"><div style="width:{w}px;height:{h}px;border-radius:8px;overflow:hidden;box-shadow:0 6px 14px rgba(27,23,48,.2)"><img src="img/hero-night.jpg" style="width:100%;height:100%;object-fit:cover;object-position:{pos}"></div></div>
+<div style="width:150px;height:128px;display:grid;place-items:center;background:{C["soft"]};border-radius:14px;flex:none"><div style="width:{w}px;height:{h}px;border-radius:8px;overflow:hidden;box-shadow:0 6px 14px rgba(27,23,48,.2)"><img src="img/{src}" style="width:100%;height:100%;object-fit:cover;object-position:{pos}"></div></div>
 <div style="flex:1"><div style="font:700 15px Man">{n} <span class="mu" style="font-weight:600">{r}</span></div><div class="mu" style="font:500 12px Man;margin-top:2px">{px}</div>
 <div style="margin-top:8px">{pill(st, I if st=="Ready" else "#FFE4DB", K, "check" if st=="Ready" else "layers")}</div></div>
-<span style="width:24px;height:24px;border-radius:7px;background:{V};display:grid;place-items:center">{ic("check",14,"#fff",3)}</span></div>''' for n, r, px, w, h, pos, st in fm)
+<span style="width:24px;height:24px;border-radius:7px;background:{V};display:grid;place-items:center">{ic("check",14,"#fff",3)}</span></div>''' for n, r, px, w, h, pos, st, src in fm)
     return screen(f'''
-{top("Export", "Hero image · V3")}
+{top("Export", "Zafraan Kitchen · Sunday biryani")}
 <div class="body">{f}
- <div class="note o" style="font-size:12px">{ic("layers",18,VE)}<span>The banner is wider than the original. We'll extend the stone and sky at the sides; the bottle is not regenerated.</span></div>
+ <div class="note o" style="font-size:12px">{ic("layers",18,VE)}<span>The banner is wider than the original. We'll extend the table and cloth at the sides; the handi itself is not regenerated.</span></div>
  <div class="row"><span class="mu" style="font:600 13px Man">File</span><div class="seg" style="width:180px"><span class="on">PNG</span><span>JPG</span></div></div></div>
 <div style="padding:10px 18px 34px"><div class="btn">{ic("download",19,"#fff")} Download 3 files · 2 credits</div></div>''')
 
 def s15():
     return screen(f'''
-{top("Share for review", "After Rain · Monsoon launch")}
+{top("Share for review", "Coastline Travels · Summer poster")}
 <div class="body" style="gap:12px">
  <div class="card row" style="padding:12px 14px"><div style="display:flex;gap:10px;align-items:center">{ic("lock",18,V)}<div><div style="font:700 13.5px Man">Anyone with the link can comment</div><div class="mu" style="font:500 11.5px Man">Expires in 7 days · no download</div></div></div>{pill("Copy", V, "#fff", "copy")}</div>
- {art("hero-night.jpg", 250, 20, "50% 35%", f'<span style="position:absolute;left:176px;top:192px;width:30px;height:30px;border-radius:50% 50% 50% 4px;background:{VE};color:#fff;font:800 13px Man;display:grid;place-items:center">1</span>')}
+ {art("rg-poster.jpg", 250, 20, "50% 40%", f'<span style="position:absolute;left:170px;top:30px;width:30px;height:30px;border-radius:50% 50% 50% 4px;background:{VE};color:#fff;font:800 13px Man;display:grid;place-items:center">1</span>')}
  <div class="card" style="padding:14px">
-  <div style="display:flex;gap:10px"><span style="width:32px;height:32px;border-radius:50%;background:{I};display:grid;place-items:center;font:800 12px Man;flex:none">KM</span>
-   <div><div style="font:700 13px Man">Kabir Mehta <span class="mu" style="font-weight:500">· designer · 1</span></div><p style="font:500 13px/1.5 Man;margin-top:3px">Love the night sky. Can we add "After Rain" small at the bottom for the post?</p></div></div>
+  <div style="display:flex;gap:10px"><span style="width:32px;height:32px;border-radius:50%;background:{I};display:grid;place-items:center;font:800 12px Man;flex:none">MR</span>
+   <div><div style="font:700 13px Man">Meghna Rao <span class="mu" style="font-weight:500">· client · 1</span></div><p style="font:500 13px/1.5 Man;margin-top:3px">Love the colours. Can we add "Sunsets that stay" across the top?</p></div></div>
   <div style="display:flex;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid {L}">{mark(32)}
-   <div><div style="font:700 13px Man">MagicAI suggestion</div><p style="font:500 13px/1.5 Man;margin-top:3px">Add the name as an <b>editable text layer</b> in your brand font, so it stays sharp and spelled right.</p>
+   <div><div style="font:700 13px Man">MagicAI suggestion</div><p style="font:500 13px/1.5 Man;margin-top:3px">Add the line as an <b>editable text layer</b> in the brand font, so it stays sharp and spelled right.</p>
     <div style="display:flex;gap:6px;margin-top:9px"><span class="chip on" style="padding:6px 10px">Add text layer</span><span class="chip" style="padding:6px 10px">Reply</span></div></div></div></div>
 </div>''')
 
 # ---------------------------------------------------------------- projects
 def s16():
-    pr = [("hero-night.jpg", "After Rain · Monsoon launch", "5 assets · 3 final", "In progress", True), ("dw-closed.jpg", "Mithai box · Diwali", "8 assets · all final", "Done", False),
-          ("r-cafe.jpg", "Chai corner menu art", "4 assets · 1 in review", "Review", False), ("r-mug.jpg", "Glaze & Co. shop photos", "12 assets", "Done", False), ("r-robot.jpg", "Pip the robot · kids book", "6 assets · 2 drafts", "Drafts", False)]
+    pr = [("bir.jpg", "Zafraan Kitchen · Weekend menu", "5 assets · 3 final", "In progress", True), ("dw-closed.jpg", "Mithai Ghar · Diwali box", "8 assets · all final", "Done", False),
+          ("rg-coffee.jpg", "Kaapi Kade · New bag", "4 assets · 1 in review", "Review", False), ("sn3.jpg", "Stride · Sneaker launch", "6 assets · 2 drafts", "Drafts", False), ("in-v3.jpg", "Living room concept", "4 versions", "Done", False)]
     rows = "".join(f'''<div class="li" style="padding:10px 0"><div style="width:62px;height:62px;border-radius:16px;overflow:hidden;flex:none"><img src="img/{s}" style="width:100%;height:100%;object-fit:cover;object-position:50% 35%"></div>
 <div style="flex:1"><div style="font:700 14.5px Man">{t}</div><div class="mu" style="font:500 12px Man;margin-top:2px">{d}</div></div>{pill(st, V if hot else C["soft"], "#fff" if hot else K)}</div>''' for s, t, d, st, hot in pr)
     return screen(f'''
@@ -303,14 +302,14 @@ def s16():
 <div class="body" style="gap:8px"><div class="seg"><span class="on">All</span><span>Brand</span><span>Social</span><span>Shared</span></div><div class="card" style="padding:2px 14px">{rows}</div></div>''', "Projects")
 
 def s17():
-    a = [("hero-night.jpg", "Hero · post", "Final", "50% 35%"), ("hero-day.jpg", "Hero · dusk", "Final", "50% 35%"), ("d1.jpg", "Window rain", "Final", "50% 50%"),
-         ("d4.jpg", "Ripple story", "In review", "50% 50%"), ("st-water.jpg", "Watercolour teaser", "Draft", "50% 50%")][:5]
+    a = [("dw-open.jpg", "Open box · diyas", "Final", "50% 50%"), ("dw-closed.jpg", "Packshot", "Final", "50% 50%"), ("dw-bag.jpg", "Carry bag", "Final", "50% 50%"),
+         ("dw-close.jpg", "Close-up", "In review", "50% 50%"), ("r-sweets.jpg", "First try", "Draft", "50% 50%")]
     g = "".join(f'<div><div style="height:{160 if k<2 else 112}px;border-radius:16px;overflow:hidden;position:relative"><img src="img/{s}" style="width:100%;height:100%;object-fit:cover;object-position:{pos}">'
                 f'<span style="position:absolute;left:8px;bottom:8px">{pill(st, "#fff" if st!="Final" else VE, K if st!="Final" else "#fff")}</span></div><div style="font:700 12px Man;margin-top:6px">{t}</div></div>'
                 for k, (s, t, st, pos) in enumerate(a))
-    sw = "".join(f'<i style="width:22px;height:22px;border-radius:7px;background:{c};border:1px solid {L}"></i>' for c in ("#C9BCEB", "#4A4F63", "#F4F1EC", "#E9E3D2"))
+    sw = "".join(f'<i style="width:22px;height:22px;border-radius:7px;background:{c};border:1px solid {L}"></i>' for c in ("#B5121B", "#D4A62A", "#F3E6C8", "#5A0E12"))
     return screen(f'''
-{top("After Rain", "Monsoon launch · launches 12 Jan", right=f'<div class="ib">{ic("share",19)}</div>')}
+{top("Mithai Ghar", "Diwali gift box · 8 assets", right=f'<div class="ib">{ic("share",19)}</div>')}
 <div class="body" style="gap:12px">
  <div class="card row" style="padding:10px 14px"><div style="display:flex;gap:10px;align-items:center"><span class="lab">Brand kit</span><div style="display:flex;gap:5px">{sw}</div></div><span class="vi" style="font:700 12px Man">Brief</span></div>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">{g}<div style="height:112px;border-radius:16px;border:2px dashed {P};display:grid;place-items:center;color:{V};font:700 12.5px Man;margin-bottom:22px"><span style="display:flex;flex-direction:column;align-items:center;gap:6px">{ic("plus",22,V,2.2)}New asset</span></div></div>
@@ -319,7 +318,7 @@ def s17():
 def s18():
     cats = ["For you", "Packaging", "Product", "Illustration", "Characters"]
     c = "".join(f'<span class="chip {"on" if k==0 else ""}">{t}</span>' for k, t in enumerate(cats))
-    big = [("r-sweets.jpg", "Festive gift box", "Packaging · 1.2k uses", 250), ("r-cafe.jpg", "Shopfront at dusk", "Illustration", 180), ("r-robot.jpg", "Soft clay mascot", "Characters", 180), ("r-mug.jpg", "Clean packshot", "Product · on brand colour", 250)]
+    big = [("rg-serum.jpg", "Skincare on stone", "Product · 1.2k uses", 250), ("r-cafe.jpg", "Shopfront at dusk", "Illustration", 180), ("r-robot.jpg", "Soft clay mascot", "Characters", 180), ("rg-jhumka.jpg", "Jewellery on velvet", "Product · 860 uses", 250)]
     col = lambda items: "".join(f'<div><div style="height:{h}px;border-radius:18px;overflow:hidden"><img src="img/{s}" style="width:100%;height:100%;object-fit:cover"></div><div style="font:700 12.5px Man;margin-top:7px">{t}</div><div class="mu" style="font:500 11px Man">{d}</div></div>' for s, t, d, h in items)
     return screen(f'''
 <div class="top"><div><h1 class="u" style="font:700 22px Unb;letter-spacing:-.035em">Explore</h1><div class="sub">Start from something that already works</div></div><div class="ib">{ic("search",19)}</div></div>
@@ -337,7 +336,7 @@ def s19():
   <div class="row"><span style="font:700 11px Man;letter-spacing:.1em;text-transform:uppercase;color:#A9A2C8">This month</span>{pill("Resets 1 Jan", "rgba(255,255,255,.12)", "#fff")}</div>
   <div style="display:flex;align-items:baseline;gap:8px;margin-top:10px"><span class="u" style="font:700 44px Unb;letter-spacing:-.04em">79</span><span style="font:600 15px Man;color:#A9A2C8">of 200 left</span></div>
   <div style="height:8px;border-radius:4px;background:#352d57;margin-top:12px;overflow:hidden"><i style="display:block;width:39.5%;height:100%;background:linear-gradient(90deg,{V},{P})"></i></div>
-  <div style="font:500 12.5px Man;color:#A9A2C8;margin-top:10px">About 11 more campaigns like After Rain (7 credits ≈ ₹17 each)</div></div>
+  <div style="font:500 12.5px Man;color:#A9A2C8;margin-top:10px">About 11 more launches this month (7 credits ≈ ₹17 each)</div></div>
  <div class="card" style="padding:4px 14px"><div class="lab" style="padding:10px 0 2px">What costs what</div>{r}</div>
  <div class="note p" style="font-size:12px">{ic("undo",18,V)}<span>Cancel before an image finishes, or if it fails on our side, and its credit returns within a minute.</span></div></div>
 <div style="padding:10px 18px 34px"><div class="btn w">Plus · ₹499/month · Manage</div></div>''')
@@ -359,9 +358,9 @@ def s21():
     sug = ["Soft window light, airy, pale", "High-contrast film look, deep blacks", "Editorial still life, muted colours"]
     s = "".join(f'<div class="card row" style="padding:12px 14px"><span style="font:600 13.5px Man">{t}</span>{ic("chev",18,V,2.2)}</div>' for t in sug)
     return screen(f'''
-{top("New image", "After Rain · story", left="x", right=CRED(79))}
+{top("New image", "Stride · Sneaker story", left="x", right=CRED(79))}
 <div class="body">
- <div class="card" style="padding:14px 16px"><div class="lab">Prompt</div><p style="font:500 14.5px/1.55 Man;margin-top:8px">The bottle on a rooftop at night <span style="background:#FFE4DB;border-bottom:2px solid {VE};padding:0 2px">in the style of a famous living photographer</span></p></div>
+ <div class="card" style="padding:14px 16px"><div class="lab">Prompt</div><p style="font:500 14.5px/1.55 Man;margin-top:8px">The sneaker on a rooftop at night <span style="background:#FFE4DB;border-bottom:2px solid {VE};padding:0 2px">in the style of a famous living photographer</span></p></div>
  <div class="note o" style="padding:14px">{ic("alert",20,VE,2)}<div><b style="font:800 13.5px Man">We can't copy a living artist by name</b><div style="font:500 12.5px/1.5 Man;margin-top:3px">Describe the look you love instead. Nothing was generated and no credits were used.</div></div></div>
  <div class="lab" style="margin-top:4px">Try one of these</div>{s}</div>
 <div style="padding:10px 18px 34px"><div class="btn">Rewrite prompt for me</div></div>''')
@@ -391,26 +390,28 @@ def s23():
  <div class="u" style="font:700 21px/1.2 Unb;letter-spacing:-.03em">Nothing here yet</div>
  <p class="mu" style="font:500 13.5px/1.5 Man;margin:-4px 10px 6px">Pick how you'd like to start. Everything you make lands in this project.</p>{s}</div>''', "Projects")
 
-def ad(w, h, src="hero-night.jpg", pos="50% 40%", sc=1.0, align="left"):
-    """A finished After Rain advert: image plus brand typography as separate layers."""
+def ad(w, h, src="hero-night.jpg", pos="50% 40%", sc=1.0, align="left", brand="AFTER RAIN", head="The minute<br>after the storm.", sub="Eau de parfum · 50 ml · from 12 January"):
+    """A finished advert: image plus brand typography as separate layers."""
     u = w / 1080 * sc
     return (f'<div style="position:relative;width:{w}px;height:{h}px;overflow:hidden;background:#1B1730">'
             f'<img src="img/{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{pos}">'
             f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,40,.55) 0%,rgba(20,16,40,0) 26%,rgba(20,16,40,0) 58%,rgba(20,16,40,.82) 100%)"></div>'
-            f'<div style="position:absolute;left:{70*u:.0f}px;right:{70*u:.0f}px;top:{64*u:.0f}px;color:#F4F1EC;font:700 {30*u:.0f}px Man;letter-spacing:.42em;text-align:{align}">AFTER RAIN</div>'
+            f'<div style="position:absolute;left:{70*u:.0f}px;right:{70*u:.0f}px;top:{64*u:.0f}px;color:#F4F1EC;font:700 {30*u:.0f}px Man;letter-spacing:.42em;text-align:{align}">{brand}</div>'
             f'<div style="position:absolute;left:{70*u:.0f}px;right:{70*u:.0f}px;bottom:{70*u:.0f}px;color:#F4F1EC;text-align:{align}">'
-            f'<div style="font:500 {78*u:.0f}px/1.08 Man;letter-spacing:-.025em">The minute<br>after the storm.</div>'
-            f'<div style="font:500 {28*u:.0f}px Man;margin-top:{24*u:.0f}px;opacity:.85;letter-spacing:.04em">Eau de parfum · 50 ml · from 12 January</div></div></div>')
+            f'<div style="font:500 {78*u:.0f}px/1.08 Man;letter-spacing:-.025em">{head}</div>'
+            f'<div style="font:500 {28*u:.0f}px Man;margin-top:{24*u:.0f}px;opacity:.85;letter-spacing:.04em">{sub}</div></div></div>')
+
+BIRAD = lambda w, h, src="bir.jpg", pos="50% 50%", sc=1.0, align="left": ad(w, h, src, pos, sc, align, "ZAFRAAN KITCHEN", "Slow-cooked.<br>Sunday only.", "Hyderabadi dum biryani · Indiranagar")
 
 def s25():
-    layers = [("tag", "AFTER RAIN", "Wordmark · Manrope 700", True), ("layers", "The minute after the storm.", "Headline · Manrope 500", False), ("image", "Hero V3", "Image · locked", False)]
+    layers = [("tag", "ZAFRAAN KITCHEN", "Wordmark · Manrope 700", True), ("layers", "Slow-cooked. Sunday only.", "Headline · Manrope 500", False), ("image", "Biryani V2", "Image · locked", False)]
     l = "".join(f'<div class="li" style="padding:9px 0"><span style="width:32px;height:32px;border-radius:10px;background:{V if on else C["soft"]};display:grid;place-items:center">{ic(i,16,"#fff" if on else V)}</span><div style="flex:1"><div style="font:700 13px Man">{t}</div><div class="mu" style="font:500 11px Man">{d}</div></div>{ic("lock" if i=="image" else "eye",17,M)}</div>' for i, t, d, on in layers)
     return screen(f'''
-{top("Text layers", "Post 4:5 · After Rain", right=f'<div class="ib">{ic("undo",19)}</div>')}
+{top("Text layers", "Post 4:5 · Zafraan Kitchen", right=f'<div class="ib">{ic("undo",19)}</div>')}
 <div class="body" style="gap:10px">
- <div style="position:relative;width:286px;height:358px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(27,23,48,.25)">{ad(286, 358)}
-  <div style="position:absolute;left:12px;top:10px;width:118px;height:24px;border:2px solid {VE};border-radius:3px"></div>
-  {"".join(f'<i style="position:absolute;left:{x}px;top:{y}px;width:8px;height:8px;background:#fff;border:2px solid {VE}"></i>' for x, y in ((8,6),(126,6),(8,30),(126,30)))}</div>
+ <div style="position:relative;width:286px;height:358px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(27,23,48,.25)">{BIRAD(286, 358)}
+  <div style="position:absolute;left:12px;top:10px;width:150px;height:24px;border:2px solid {VE};border-radius:3px"></div>
+  {"".join(f'<i style="position:absolute;left:{x}px;top:{y}px;width:8px;height:8px;background:#fff;border:2px solid {VE}"></i>' for x, y in ((8,6),(158,6),(8,30),(158,30)))}</div>
  <div class="seg"><span class="on">Brand font</span><span>Size</span><span>Colour</span><span>Align</span></div>
  <div class="card" style="padding:2px 14px">{l}</div></div>
 <div style="padding:8px 18px 32px"><div class="btn">Save post · text stays editable</div></div>''')
