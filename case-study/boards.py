@@ -1,6 +1,7 @@
 """The MagicAI Behance boards (3200 px wide): a digital art exhibition. Every board is a gallery room:
 white walls, framed artworks, wall labels, 1-3 phones (one wall of five), variable heights."""
 from ui import C, ic, mark, logo
+from screens import ad
 
 V, VE, K, P, I, W, M, L = C["violet"], C["verm"], C["carbon"], C["peri"], C["ice"], C["white"], C["mute"], C["line"]
 N = 15
@@ -24,8 +25,8 @@ CSS = f"""
 .ph img{{display:block;border-radius:62px}}
 .frame{{position:absolute;background:#fff;padding:28px;box-shadow:0 1px 0 #fff,0 50px 100px -40px rgba(27,23,48,.45),0 0 0 1px #E4E0F3}}
 .frame img{{display:block;width:100%;height:100%;object-fit:cover}}
-.lbl{{position:absolute;width:440px;background:#fff;padding:26px 28px;border-radius:6px;box-shadow:0 0 0 1px #E4E0F3;font:500 24px/1.45 Man;color:{M}}}
-.lbl b{{display:block;font:700 28px/1.3 Man;color:{K};margin-bottom:4px}} .lbl i{{display:block;font:600 21px Man;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:{V};margin-bottom:10px}}
+.lbl{{position:absolute;width:440px;background:#fff;padding:28px 30px;border-radius:6px;box-shadow:0 0 0 1px #E4E0F3;font:500 28px/1.45 Man;color:#5B5576}}
+.lbl b{{display:block;font:700 32px/1.3 Man;color:{K};margin-bottom:4px}} .lbl i{{display:block;font:600 21px Man;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:{V};margin-bottom:10px}}
 .dark .lbl{{background:#241E40;box-shadow:0 0 0 1px #3a3260;color:#B9B2D8}} .dark .lbl b{{color:#fff}} .dark .lbl i{{color:{P}}}
 .num{{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:{VE};color:#fff;font:700 26px Unb}}
 .chipb{{display:inline-flex;align-items:center;gap:12px;font:700 26px Man;padding:16px 26px;border-radius:999px;background:#fff;box-shadow:0 0 0 2px {L}}}
@@ -49,18 +50,25 @@ def lbl(x, y, tag, title, text, w=440, z=3):
 def txt(x, y, w, html, z=2):
     return f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;z-index:{z}">{html}</div>'
 
+def frh(html, x, y, w, h, pad=28, z=1, extra=""):
+    return f'<div class="frame" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;padding:{pad}px;z-index:{z};{extra}">{html}</div>'
+
+def crop(name, x, y, sx, sy, sw, sh, scale=2.4, z=2):
+    W, H = sw * scale, sh * scale
+    return (f'<div style="position:absolute;left:{x}px;top:{y}px;width:{W:.0f}px;height:{H:.0f}px;border-radius:36px;overflow:hidden;z-index:{z};'
+            f'box-shadow:0 0 0 2px #3a3260,0 50px 100px -30px rgba(0,0,0,.6)">'
+            f'<img src="out/screens/{name}.png" style="position:absolute;width:{390*scale:.0f}px;left:{-sx*scale:.0f}px;top:{-sy*scale:.0f}px"></div>')
+
 # 01 cover -------------------------------------------------------------------
 def b01():
     return board(1, "Opening", f'''
 {txt(160, 250, 1400, f"""<div style="display:flex;align-items:center;gap:30px">{mark(110)}<span style="font:700 76px Unb;letter-spacing:-.05em">magicai</span></div>
-<div class="h1" style="margin-top:110px;font-size:176px">Ideas in.<br>Campaigns<br><span style="color:{V}">out.</span></div>
-<p class="lead" style="margin-top:56px;width:1150px">Product and brand design for an AI creative studio that turns a sentence into images a small brand can actually launch with: briefed, refined, resized and kept.</p>
-<div style="display:flex;gap:16px;margin-top:60px">{''.join(f'<span class="chipb">{t}</span>' for t in ('24 screens', 'Brief → image → refine → export', 'iOS concept'))}</div>""")}
-{fr("hero-night.jpg", 1700, 190, 1000, 1500, "50% 40%", 1, 34)}
-{ph("S14-final", 2440, 720, 520, 0, 3)}
-{lbl(1700, 1730, "Artwork 01", "After Rain, at night", "Hero image for a fictional fragrance launch, made and refined inside the app. Frosted glass, jasmine, a violet sky.", 680)}
-<span style="position:absolute;left:1580px;top:180px;width:90px;height:90px;border-radius:50%;background:{VE}"></span>
-<span style="position:absolute;left:2880px;top:150px;width:170px;height:170px;border-radius:44px;background:{I};transform:rotate(14deg)"></span>
+<div class="h1" style="margin-top:100px;font-size:190px;line-height:.98">Ideas in.<br>Campaigns<br><span style="color:{V}">out.</span></div>
+<p class="lead" style="margin-top:56px;width:1180px">Product and brand design for an AI creative studio that turns a sentence into images a small brand can actually launch with: briefed, refined, resized and kept.</p>
+<div style="display:flex;gap:16px;margin-top:56px">{''.join(f'<span class="chipb">{t}</span>' for t in ('25 screens', 'Brief → image → refine → export', 'iOS concept'))}</div>""")}
+{fr("hero-night.jpg", 1700, 170, 1180, 1770, "50% 40%", 1, 36)}
+{ph("S14-final", 1440, 1000, 440, -3, 3)}
+{lbl(160, 1640, "Artwork 01", "After Rain, at night", "Hero image for a fictional fragrance launch, made and refined inside the app.", 1100)}
 ''', 2100)
 
 # 02 problem -----------------------------------------------------------------
@@ -101,7 +109,7 @@ def b04():
     hi = f'<div style="position:absolute;left:926px;top:1076px;width:328px;height:328px;border:8px solid {VE};border-radius:6px;z-index:3"></div>'
     arrow = lambda x: f'<svg style="position:absolute;left:{x}px;top:1010px" width="90" height="60" viewBox="0 0 90 60"><path d="M4 30h76M58 8l22 22-22 22" fill="none" stroke="{V}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     mask = f'<div style="position:absolute;left:1760px;top:760px;width:560px;height:840px;z-index:2;pointer-events:none"><div style="position:absolute;left:28px;right:28px;top:28px;height:330px;background:rgba(107,78,255,.42);border-radius:0 0 50% 50%/0 0 30% 30%;border-bottom:5px dashed #fff"></div></div>'
-    steps = [(160, "1 · Look", "Same prompt, four styles"), (940, "2 · Draft", "Four takes, number 3 wins"), (1760, "3 · Refine", "Brush only the sky"), (2420, "4 · Final", "One credit later")]
+    steps = [(160, "1 · Style", "Free previews of one prompt"), (940, "2 · Drafts", "Four full-size takes, 4 credits"), (1760, "3 · Refine", "Brush only the sky"), (2420, "4 · Final", "One credit later")]
     st = "".join(f'<div style="position:absolute;left:{x}px;top:640px;font:700 30px Man;letter-spacing:.04em"><span style="color:{VE}">{a}</span><span style="color:{M};font-weight:500;margin-left:14px">{b}</span></div>' for x, a, b in steps)
     return board(4, "The After Rain series", f'''
 {txt(160, 210, 2200, f"""<div class="k">The centrepiece</div><div class="h2" style="margin-top:30px">One sentence. Four rooms. One campaign.</div>
@@ -111,9 +119,9 @@ def b04():
 {fr("hero-day.jpg", 1760, 760, 560, 840, "50% 30%")}{mask}{arrow(2320)}
 {fr("hero-night.jpg", 2420, 760, 620, 930, "50% 30%", 1)}
 <span style="position:absolute;left:2960px;top:730px;z-index:4" class="num">★</span>
-{lbl(160, 1460, "Artworks 02–09", "Explore before committing", "Each style costs one credit. Ananya sees the idea in four languages before spending time on one.", 600)}
+{lbl(160, 1460, "Artworks 02–09", "Explore before committing", "Style previews are free and low-res. Ananya sees the idea in four languages before spending a credit.", 600)}
 {lbl(940, 1460, "Artwork 10", "Draft 3", "Picked because it matched every line of the brief: petals, rain on glass, no people.", 600)}
-{lbl(1760, 1660, "Artworks 11–12", "Change the sky, keep the bottle", "The brush limits the edit, so the product never drifts.", 560)}
+{lbl(1760, 1660, "Artworks 11–12", "Change the sky, keep the bottle", "The brush limits the edit; Protect product copies the bottle back.", 560)}
 {lbl(2420, 1740, "Artwork 13", "Final, V3", "Exported as post, story and banner.", 620)}
 ''', 2080)
 
@@ -140,14 +148,15 @@ def b06():
 
 # 07 choose a look ----------------------------------------------------------------
 def b07():
+    arts = "".join(fr(f, 1660 + (k % 2) * 720, 600 + (k // 2) * 700, 660, 660, pad=22) for k, f in enumerate(["st-photo.jpg", "st-clay.jpg", "st-water.jpg", "st-riso.jpg"]))
+    names = "".join(f'<span style="position:absolute;left:{1660 + (k % 2) * 720 + 30}px;top:{600 + (k // 2) * 700 + 590}px;z-index:3;font:700 26px Man;background:#fff;padding:10px 18px;border-radius:999px">Style · {t}</span>'
+                    for k, t in enumerate(["Photographic", "Soft clay 3D", "Watercolour", "Risograph"]))
     return board(7, "Choose a look", f'''
 {txt(160, 220, 2600, f"""<div class="k">Create</div><div class="h2" style="margin-top:34px">See the idea in four styles<br>before you commit.</div>""")}
-{ph("S07-create", 160, 620, 560, -2)}{ph("S08-choose-look", 840, 580, 560, 2)}
-{fr("st-photo.jpg", 1640, 640, 640, 640, z=1)}{fr("st-riso.jpg", 2380, 640, 640, 640, z=1)}
-{fr("st-clay.jpg", 1640, 1380, 400, 400, z=1, pad=18)}{fr("st-water.jpg", 2120, 1380, 400, 400, z=1, pad=18)}
-{lbl(2600, 1300, "Artworks 02–05", "Same words, four languages", "Photographic, soft clay 3D, watercolour and risograph from one prompt.", 440)}
-{lbl(2600, 1600, "Screen 07", "Prompt from the brief", "Key words are highlighted; the cost is on the button.", 440)}
-''', 2000)
+{ph("S07-create", 160, 620, 560, -2)}{ph("S08-choose-look", 840, 580, 560, 2)}{arts}{names}
+{lbl(160, 1940, "Screen 07", "Prompt from the brief", "Key words highlighted, brand kit applied, cost on the button.", 600)}
+{lbl(840, 1940, "Screen 08 · Artworks 02–05", "Styles are free previews", "Credits are spent only on full-size drafts.", 700)}
+''', 2280)
 
 # 08 honest generation ----------------------------------------------------------------
 def b08():
@@ -168,15 +177,19 @@ def b09():
              f'<div style="position:absolute;top:0;bottom:0;left:50%;width:6px;margin-left:-3px;background:#fff"></div>'
              f'<span style="position:absolute;left:24px;top:24px;font:700 28px Man;background:#fff;padding:12px 20px;border-radius:999px">V2 · Dusk</span>'
              f'<span style="position:absolute;right:24px;top:24px;font:700 28px Man;background:{V};color:#fff;padding:12px 20px;border-radius:999px">V3 · Night violet</span></div></div>')
+    tag = lambda t, c, col: f'<span style="position:absolute;left:24px;bottom:24px;font:700 26px Man;background:{c};color:{col};padding:10px 18px;border-radius:999px">{t}</span>'
     return board(9, "Refine, don't restart", f'''
 {txt(160, 220, 1200, f"""<div class="k">Refine</div><div class="h2" style="margin-top:34px">Brush the sky.<br>Keep the bottle.</div>
-<p class="lead" style="margin-top:40px">The single biggest frustration with image tools is that every change redraws everything. In MagicAI an edit only touches what you brush.</p>""")}
-{ph("S11-refine", 160, 900, 540, -2)}{ph("S12-compare", 800, 820, 540, 2)}
+<p class="lead" style="margin-top:40px">The biggest frustration with image tools is that every change redraws everything. In MagicAI an edit only touches what you brush, and Protect product copies the bottle back from the original pixels afterwards.</p>""")}
+{ph("S11-refine", 160, 1000, 540, -2)}{ph("S12-compare", 800, 920, 540, 2)}
 {split}
-{txt(2420, 660, 620, f"""<div class="lbl" style="position:relative;width:620px"><i>Artworks 11–12</i><b>The edit, side by side</b>Drag the handle to compare. Bottle, collar, petals and stone are identical; only the sky changed.</div>
+{txt(2420, 660, 620, f"""<div class="lbl" style="position:relative;width:620px"><i>Artworks 11–12</i><b>The edit, side by side</b>Drag the handle to compare. The sky changed; the protected bottle did not.</div>
 <div style="margin-top:30px;border-radius:36px;background:{K};color:#fff;padding:40px"><div style="font:700 92px Unb;letter-spacing:-.05em;color:{VE}">1</div>
-<div style="font:600 30px/1.45 Man;margin-top:10px">credit for the edit, instead of 4 for a whole new set of drafts.</div></div>""")}
-''', 2220)
+<div style="font:600 32px/1.45 Man;margin-top:10px">credit for the edit, instead of 4 for a whole new set of drafts.</div></div>""")}
+{frh(f'<div style="position:relative;width:100%;height:100%"><img src="img/crop-v2.jpg">{tag("V2 · cap and collar", "#fff", K)}</div>', 1440, 1960, 600, 600, 24)}
+{frh(f'<div style="position:relative;width:100%;height:100%"><img src="img/crop-v3.jpg">{tag("V3 · after the edit", V, "#fff")}</div>', 2100, 1960, 600, 600, 24)}
+{lbl(2760, 1960, "Close-up", "Same cap, same drops", "Enlarged 2× from both versions.", 280)}
+''', 2720)
 
 # 10 versions ----------------------------------------------------------------
 def b10():
@@ -195,25 +208,26 @@ def b10():
 # 11 every channel ----------------------------------------------------------------
 def b11():
     return board(11, "Every channel", f'''
-{txt(160, 220, 1700, f"""<div class="k">Export</div><div class="h2" style="margin-top:34px">One image, three formats, no cut-off bottles.</div>""")}
+{txt(160, 220, 2200, f"""<div class="k">Export</div><div class="h2" style="margin-top:34px">One image, three finished ads.</div>""")}
 {ph("S15-export", 160, 640, 560, -2)}
-{fr("banner.jpg", 880, 640, 1500, 844, "50% 50%", 1, 26)}
-{fr("hero-night.jpg", 2460, 640, 580, 725, "50% 40%", 1, 22)}
-{fr("hero-night.jpg", 2460, 1440, 290, 516, "50% 40%", 1, 16)}
-{lbl(880, 1580, "Artwork 14 · Banner 16:9", "Extended, not stretched", "The stone and sky are extended at the sides for 2 credits. The bottle itself is never redrawn.", 700)}
-{lbl(1640, 1580, "Artworks 15–16", "Post 4:5 and story 9:16", "Smart crops keep the product centred. All three download together as PNG or JPG.", 740)}
-{lbl(2800, 1440, "Sizes", "Post · Story · Banner", "1080 × 1350<br>1080 × 1920<br>1920 × 1080", 240)}
+{frh(ad(1448, 792, "banner.jpg", "50% 50%", .78), 880, 640, 1500, 844, 26)}
+{frh(ad(536, 671), 2460, 640, 580, 715, 22)}
+{frh(ad(258, 459, sc=1.15), 2460, 1420, 290, 491, 16)}
+{lbl(880, 1580, "Artwork 14 · Banner 16:9 · 1920 × 1080", "Extended, then protected", "Stone and sky are extended at the sides for 2 credits; the bottle is pasted back from V3.", 740)}
+{lbl(1660, 1580, "Artworks 15–16 · 4:5 and 9:16", "Type stays a layer", "Wordmark and headline are live text in the brand font, never generated pixels.", 720)}
+{lbl(2790, 1420, "Free", "Standard sizes", "Only extending costs credits.", 250)}
 ''', 2160)
 
 # 12 finish and review ----------------------------------------------------------------
 def b12():
     return board(12, "Finish and review", f'''
-{ph("S14-final", 160, 260, 600, -2)}{ph("S16-review", 900, 340, 600, 2)}
-{txt(1720, 300, 1320, f"""<div class="k">Final and review</div><div class="h2" style="margin-top:34px;font-size:96px">Ready to share, honest about how it was made.</div>
-<p class="lead" style="margin-top:40px">Finals carry content credentials and a clear commercial-use note. A review link lets Kabir, her designer, comment on the exact spot.</p>""")}
-{lbl(1720, 1180, "Screen 16", "AI that knows its weak spot", "Text inside generated images often comes out misspelled. When Kabir asks for the brand name, MagicAI suggests an editable text layer in the brand font instead.", 1300)}
-{lbl(1720, 1470, "Screen 14", "Final means final", "Vermilion marks finished work everywhere in the app: on the image, in the project and in exports.", 1300)}
-''', 1900)
+{txt(160, 220, 2600, f"""<div class="k">Final and review</div><div class="h2" style="margin-top:34px;font-size:96px">Finished with real type, reviewed in place.</div>""")}
+{ph("S16-review", 160, 560, 560, -2)}{ph("S25-text-layers", 840, 520, 560, 2)}
+{frh(ad(844, 1055), 1600, 560, 900, 1111, 28)}
+{lbl(2580, 560, "Screen 16", "AI that knows its weak spot", "Text inside generated images often comes out misspelled, so MagicAI suggests a text layer instead.", 460)}
+{lbl(2580, 1000, "Screen 25", "Editable, on brand", "Wordmark and headline in Manrope; the image is locked.", 460)}
+{lbl(2580, 1340, "Artwork 17 · Post 4:5", "Ready for Instagram", "1080 × 1350, with content credentials.", 460)}
+''', 2000)
 
 # 13 projects and explore ----------------------------------------------------------------
 def b13():
@@ -221,32 +235,33 @@ def b13():
 {txt(160, 220, 1400, f"""<div class="k">Library</div><div class="h2" style="margin-top:34px">Not only perfume.</div>
 <p class="lead" style="margin-top:40px;width:1300px">Projects keep briefs, brand kits and versions together. Explore offers starting points that already work for packaging, product, illustration and characters.</p>""")}
 {ph("S17-projects", 160, 780, 520, -2)}{ph("S18-project", 800, 740, 520, 0)}{ph("S19-explore", 1440, 780, 520, 2)}
-{fr("r-sweets.jpg", 2160, 220, 420, 420, pad=18)}{fr("r-cafe.jpg", 2640, 220, 420, 420, pad=18)}
-{fr("r-robot.jpg", 2160, 700, 420, 420, pad=18)}{fr("r-mug.jpg", 2640, 700, 420, 420, pad=18)}
-{lbl(2160, 1200, "Artworks 17–20", "Four other projects", "A Diwali sweets box, a café illustration, a ceramics packshot and a clay mascot for a children's book.", 900)}
+{fr("dw-closed.jpg", 2160, 220, 420, 420, pad=18)}{fr("dw-open.jpg", 2640, 220, 420, 420, pad=18)}
+{fr("dw-bag.jpg", 2160, 700, 420, 420, pad=18)}{fr("dw-close.jpg", 2640, 700, 420, 420, pad=18)}
+{lbl(2160, 1200, "Artworks 19–22 · Mithai box, Diwali", "A second brand, kept consistent", "One brand kit and one product reference: the same vermilion-and-gold box across a packshot, a festive scene, a carry bag and a close-up.", 900)}
 ''', 2120)
 
 # 14 honest by design ----------------------------------------------------------------
 def b14():
-    names = ["S20-credits", "S21-privacy", "S22-blocked", "S23-offline", "S24-empty"]
-    labels = [("Credits", "What costs what, before you spend it. Failed images are refunded."), ("Privacy", "Uploads never train models. You own your outputs."),
-              ("Limits", "No copying living artists by name. Nothing charged, better prompts offered."), ("Offline", "Prompt saved, credits returned, retry when back."),
-              ("Empty", "Three clear ways to start, not a blank screen.")]
-    p = "".join(ph(n, 160 + k * 590, 620, 500, 0) for k, n in enumerate(names))
-    lb = "".join(lbl(160 + k * 590, 1800, f"Screen {20+k}", t, d, 532) for k, (t, d) in enumerate(labels))
+    names = ["S20-credits", "S21-privacy", "S22-blocked"]
+    p = "".join(ph(n, 160 + k * 660, 560, 600, 0) for k, n in enumerate(names))
+    labels = [("Credits", "Every cost is listed before you spend it. Cancelled or failed images are refunded."), ("Privacy", "Uploads never train models and are deleted 30 days after a project closes."),
+              ("Limits", "No copying living artists by name. Nothing is charged and better prompts are offered.")]
+    lb = "".join(lbl(160 + k * 660, 1930, f"Screen {20+k}", t, d, 632) for k, (t, d) in enumerate(labels))
     return board(14, "Honest by design", f'''
 {txt(160, 220, 2400, f"""<div class="k">Trust and edge cases</div><div class="h2" style="margin-top:34px">The rooms most AI apps skip.</div>""")}
-{p}{lb}''', 2240, "dark")
+{p}{crop("S23-offline", 2180, 560, 24, 255, 342, 320, 2.5)}{crop("S24-empty", 2180, 1400, 24, 150, 342, 200, 2.5)}
+{lbl(2180, 1930, "Screens 23–24", "Offline and empty", "Prompt saved and credits returned when the connection drops; three clear starts in an empty project.", 855)}
+{lb}''', 2320, "dark")
 
 # 15 closing ----------------------------------------------------------------
 def b15():
     return board(15, "Exit", f'''
-<div class="frame" style="left:1960px;top:190px;width:1080px;height:1420px;padding:30px;background:#2A2447;box-shadow:0 0 0 2px #3a3260,0 70px 120px -20px rgba(0,0,0,.6)"><img src="img/hero-day.jpg" style="object-position:50% 30%"></div>
-<span style="position:absolute;left:1880px;top:150px;width:110px;height:110px;border-radius:50%;background:#FF714D"></span>
-{txt(160, 300, 1500, f"""<div style="display:flex;align-items:center;gap:28px">{mark(96)}<span style="font:700 64px Unb;letter-spacing:-.05em;color:#fff">magicai</span></div>
-<div class="h1" style="color:#fff;margin-top:90px">Thanks for<br>visiting.</div>
-<p class="lead" style="color:#CFC8EA;margin-top:50px;width:1200px">MagicAI is a concept by Purnananda Mishra: product strategy, brand identity, interface design and art direction for 24 screens and 15 boards.</p>
-<div style="margin-top:60px;display:flex;gap:16px">{''.join(f'<span class="chipb" style="background:rgba(255,255,255,.12);color:#fff;box-shadow:none">{t}</span>' for t in ('Unbounded + Manrope', 'Studio White · Electric Violet · Vermilion', 'Concept only'))}</div>""", 3)}
+{txt(160, 300, 1080, f"""<div style="display:flex;align-items:center;gap:28px">{mark(96)}<span style="font:700 64px Unb;letter-spacing:-.05em;color:#fff">magicai</span></div>
+<div class="h1" style="color:#fff;margin-top:90px;font-size:140px">Thanks for<br>visiting.</div>
+<p class="lead" style="color:#CFC8EA;margin-top:50px">MagicAI is a concept by Purnananda Mishra: product strategy, brand identity, interface design and art direction for 25 screens and 15 boards.</p>""", 3)}
+{frh(ad(1664, 936, "banner.jpg", "50% 50%", .8), 1320, 300, 1720, 992, 28, 2, "background:#2A2447;box-shadow:0 0 0 2px #3a3260,0 70px 120px -20px rgba(0,0,0,.6)")}
+{txt(1320, 1350, 1720, f"""<div style="font:600 28px Man;letter-spacing:.12em;text-transform:uppercase;color:{P}">Artwork 18 · The finished launch banner</div>
+<div style="font:500 30px/1.5 Man;color:#B9B2D8;margin-top:12px">One sentence in Room 04, one campaign out.</div>""")}
 ''', 1800, "dark")
 
 BOARDS = [(f"{k+1:02d}-{n}", f) for k, (n, f) in enumerate([

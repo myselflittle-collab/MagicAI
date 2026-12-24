@@ -143,7 +143,7 @@ def s06():
     return screen(f'''
 {top("New image", "From brief · After Rain", left="x", right=CRED())}
 <div class="body">
- <div class="card" style="padding:14px 16px"><div class="row"><span class="lab">Prompt</span>{pill("From brief", I, K, "check")}</div>
+ <div class="card" style="padding:14px 16px"><div class="row"><span class="lab">Prompt</span><span style="display:flex;gap:6px">{pill("From brief", I, K, "check")}{pill("Brand kit applied", C["soft"], V, "lock")}</span></div>
   <p style="font:500 14.5px/1.55 Man;margin-top:9px">A frosted glass perfume bottle with a silver collar on <b class="vi">wet dark stone at dusk</b>, scattered <b class="vi">jasmine petals</b>, raindrops on the glass, soft lilac mist, calm and fresh.</p>
   <div style="display:flex;gap:8px;margin-top:12px;align-items:center;padding-top:12px;border-top:1px solid {L}">
    <div style="width:40px;height:40px;border-radius:11px;overflow:hidden"><img src="img/hero-day.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:scale(1.7)"></div>
@@ -162,9 +162,9 @@ def s07():
 {f'<span style="position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:{V};display:grid;place-items:center">{ic("check",15,"#fff",3)}</span>' if on else ""}
 <div style="font:700 13.5px Man;margin-top:9px">{t}</div><div class="mu" style="font:500 11.5px Man">{d}</div></div>''' for s, t, d, on in cells)
     return screen(f'''
-{top("Choose a look", "Same prompt, four styles", right=CRED(86))}
+{top("Choose a look", "Free low-res style previews", right=CRED(86))}
 <div class="body"><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 14px">{g}</div>
- <div class="note" style="margin-top:4px">{ic("info",18,K)}<span><b>Photographic</b> suits a launch where the bottle must look exactly like the one people will buy.</span></div></div>
+ <div class="note" style="margin-top:4px">{ic("info",18,K)}<span>Style previews are free. Credits are spent only when you create full-size drafts in the look you pick.</span></div></div>
 <div style="padding:12px 18px 36px;display:flex;gap:10px"><div class="btn w" style="flex:1">{ic("shuffle",18)} Mix two</div><div class="btn" style="flex:1.6">Use Photographic</div></div>''')
 
 def s08():
@@ -197,14 +197,18 @@ def s09():
 
 # ---------------------------------------------------------------- refine
 def s10():
-    mask = (f'<div style="position:absolute;left:0;right:0;top:0;height:46%;background:rgba(107,78,255,.42);'
-            f'border-radius:0 0 50% 50%/0 0 22% 22%"></div>'
-            f'<div style="position:absolute;left:0;right:0;top:0;height:46%;border-bottom:2px dashed #fff;border-radius:0 0 50% 50%/0 0 22% 22%;opacity:.9"></div>'
-            f'<span style="position:absolute;left:210px;top:118px;width:46px;height:46px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 2px {V}"></span>')
+    mask = (f'<svg style="position:absolute;inset:0" width="100%" height="100%" viewBox="0 0 354 352" preserveAspectRatio="none"><defs><mask id="pm">'
+            f'<rect width="354" height="352" fill="#fff"/><ellipse cx="171" cy="51" rx="74" ry="41" fill="#000"/><ellipse cx="169" cy="190" rx="98" ry="142" fill="#000"/></mask></defs>'
+            f'<path d="M0 0H354V168Q177 150 0 168Z" fill="rgba(107,78,255,.45)" mask="url(#pm)"/>'
+            f'<path d="M0 168Q177 150 354 168" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5" mask="url(#pm)"/>'
+            f'<ellipse cx="171" cy="51" rx="74" ry="41" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 4" opacity=".9"/>'
+            f'<ellipse cx="169" cy="190" rx="98" ry="142" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 4" opacity=".9"/></svg>'
+            f'<span style="position:absolute;left:276px;top:52px;width:46px;height:46px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 2px {V}"></span>')
     return screen(f'''
-{top("Refine", "Draft 3 · brush the area to change", right=f'<div class="ib">{ic("undo",19)}</div>')}
+{top("Refine", "V2 · brush the area to change", right=f'<div class="ib">{ic("undo",19)}</div>')}
 <div class="body" style="gap:10px">
- {art("hero-day.jpg", 400, 22, "50% 30%", mask)}
+ {art("hero-day.jpg", 352, 22, "50% 30%", mask + f'<span style="position:absolute;left:12px;bottom:12px">{pill("Bottle protected", "#fff", K, "lock")}</span>')}
+ <div class="card row" style="padding:10px 14px"><div style="display:flex;gap:10px;align-items:center">{ic("lock",18,V,2.1)}<div><div style="font:700 13.5px Man">Protect product</div><div class="mu" style="font:500 11.5px Man">Bottle pixels are copied back from V2 after the edit</div></div></div><span class="toggle on"></span></div>
  <div style="display:flex;gap:6px"><span class="chip on">{ic("brush",15,"#fff")} Brush</span><span class="chip">{ic("eye",15)} Show mask</span><span class="chip">Size</span>
   <div style="flex:1;display:flex;align-items:center"><div style="height:5px;flex:1;border-radius:3px;background:{L};position:relative"><i style="position:absolute;left:0;width:55%;height:100%;border-radius:3px;background:{V}"></i><i style="position:absolute;left:52%;top:-6px;width:17px;height:17px;border-radius:50%;background:#fff;border:2px solid {V}"></i></div></div></div>
  <div class="card" style="padding:12px 14px"><div class="lab">Change only the brushed area</div>
@@ -224,7 +228,7 @@ def s11():
    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{K}" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
   <span style="position:absolute;left:12px;top:12px;font:700 11.5px Man;background:rgba(255,255,255,.9);padding:6px 10px;border-radius:999px">V2 · Dusk</span>
   <span style="position:absolute;right:12px;top:12px;font:700 11.5px Man;background:{V};color:#fff;padding:6px 10px;border-radius:999px">V3 · Night violet</span></div>
- <div class="note p">{ic("check",18,V)}<span>Only the sky changed. Bottle, collar, petals and stone are pixel-matched to version 2.</span></div>
+ <div class="note p">{ic("check",18,V)}<span>Only the brushed sky changed. The protected bottle is composited back from version 2, so its shape, collar and droplets stay the same.</span></div>
 </div>
 <div style="padding:10px 18px 34px;display:flex;gap:10px"><div class="btn w" style="flex:1">Keep V2</div><div class="btn" style="flex:1">Keep V3</div></div>''')
 
@@ -290,7 +294,7 @@ def s15():
 
 # ---------------------------------------------------------------- projects
 def s16():
-    pr = [("hero-night.jpg", "After Rain · Monsoon launch", "5 assets · 3 final", "In progress", True), ("r-sweets.jpg", "Mithai box · Diwali", "8 assets · all final", "Done", False),
+    pr = [("hero-night.jpg", "After Rain · Monsoon launch", "5 assets · 3 final", "In progress", True), ("dw-closed.jpg", "Mithai box · Diwali", "8 assets · all final", "Done", False),
           ("r-cafe.jpg", "Chai corner menu art", "4 assets · 1 in review", "Review", False), ("r-mug.jpg", "Glaze & Co. shop photos", "12 assets", "Done", False), ("r-robot.jpg", "Pip the robot · kids book", "6 assets · 2 drafts", "Drafts", False)]
     rows = "".join(f'''<div class="li" style="padding:10px 0"><div style="width:62px;height:62px;border-radius:16px;overflow:hidden;flex:none"><img src="img/{s}" style="width:100%;height:100%;object-fit:cover;object-position:50% 35%"></div>
 <div style="flex:1"><div style="font:700 14.5px Man">{t}</div><div class="mu" style="font:500 12px Man;margin-top:2px">{d}</div></div>{pill(st, V if hot else C["soft"], "#fff" if hot else K)}</div>''' for s, t, d, st, hot in pr)
@@ -324,7 +328,7 @@ def s18():
 
 # ---------------------------------------------------------------- trust
 def s19():
-    costs = [("chat", "Brief assistant chat", "Free"), ("image", "One image draft", "1"), ("brush", "Brush edit", "1"), ("upscale", "Upscale to 4K", "1"), ("layers", "Extend to a new size", "2")]
+    costs = [("chat", "Brief chat and style previews", "Free"), ("image", "One full-size draft", "1"), ("brush", "Brush edit", "1"), ("download", "Export standard sizes", "Free"), ("layers", "Extend to a wider size", "2")]
     r = "".join(f'<div class="li"><span style="width:34px;height:34px;border-radius:11px;background:{C["soft"]};display:grid;place-items:center">{ic(i,17,V)}</span><span style="flex:1;font:600 13.5px Man">{t}</span><span style="font:800 13.5px Man">{c}</span></div>' for i, t, c in costs)
     return screen(f'''
 {top("Credits", "Plus plan")}
@@ -335,20 +339,20 @@ def s19():
   <div style="height:8px;border-radius:4px;background:#352d57;margin-top:12px;overflow:hidden"><i style="display:block;width:39.5%;height:100%;background:linear-gradient(90deg,{V},{P})"></i></div>
   <div style="font:500 12.5px Man;color:#A9A2C8;margin-top:10px">About 11 more sessions like After Rain (7 credits each)</div></div>
  <div class="card" style="padding:4px 14px"><div class="lab" style="padding:10px 0 2px">What costs what</div>{r}</div>
- <div class="note p" style="font-size:12px">{ic("undo",18,V)}<span>Failed or cancelled images are refunded automatically.</span></div></div>
+ <div class="note p" style="font-size:12px">{ic("undo",18,V)}<span>Cancel before an image finishes, or if it fails on our side, and its credit returns within a minute.</span></div></div>
 <div style="padding:10px 18px 34px"><div class="btn w">Plus · ₹499/month · Manage</div></div>''')
 
 def s20():
     t = [("Don't train on my uploads", "Your product photos and brand kit are never used to train models", True),
-         ("Attach content credentials", "Exports say they were made with AI, as platforms increasingly ask", True),
-         ("Keep prompts private", "Projects are visible only to you and people you share with", True),
-         ("Save chat history", "Lets the brief assistant remember this project", False)]
+         ("Attach content credentials", "C2PA label in PNG and JPG exports saying the image was made with AI", True),
+         ("Delete uploads after 30 days", "Product photos are removed 30 days after the project closes", True),
+         ("Keep prompts private", "Visible only to you and people you share with", True)]
     rows = "".join(f'<div class="li" style="align-items:flex-start;padding:13px 0"><div style="flex:1"><div style="font:700 14px Man">{a}</div><div class="mu" style="font:500 12px/1.45 Man;margin-top:3px">{b}</div></div><span class="toggle {"on" if on else ""}" style="margin-top:2px"></span></div>' for a, b, on in t)
     return screen(f'''
 {top("Privacy & rights", "Applies to every project")}
 <div class="body"><div class="card" style="padding:2px 16px">{rows}</div>
  <div class="card" style="background:{I};border-color:{I};padding:14px 16px"><div style="display:flex;gap:10px">{ic("check",20,K,2.2)}<div><div style="font:700 14px Man">You own what you make</div>
-  <div style="font:500 12.5px/1.5 Man;margin-top:3px">Plus includes commercial use of every image. You're responsible for logos, product names and likenesses you add.</div></div></div></div></div>''', "You")
+  <div style="font:500 12.5px/1.5 Man;margin-top:3px">Commercial use is included on Plus. You need the rights to any logo, product photo or reference you upload.</div></div></div></div></div>''', "You")
 
 def s21():
     sug = ["Soft window light, airy, pale", "High-contrast film look, deep blacks", "Editorial still life, muted colours"]
@@ -386,7 +390,31 @@ def s23():
  <div class="u" style="font:700 21px/1.2 Unb;letter-spacing:-.03em">Nothing here yet</div>
  <p class="mu" style="font:500 13.5px/1.5 Man;margin:-4px 10px 6px">Pick how you'd like to start. Everything you make lands in this project.</p>{s}</div>''', "Projects")
 
+def ad(w, h, src="hero-night.jpg", pos="50% 40%", sc=1.0, align="left"):
+    """A finished After Rain advert: image plus brand typography as separate layers."""
+    u = w / 1080 * sc
+    return (f'<div style="position:relative;width:{w}px;height:{h}px;overflow:hidden;background:#1B1730">'
+            f'<img src="img/{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{pos}">'
+            f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,40,.55) 0%,rgba(20,16,40,0) 26%,rgba(20,16,40,0) 58%,rgba(20,16,40,.82) 100%)"></div>'
+            f'<div style="position:absolute;left:{70*u:.0f}px;top:{64*u:.0f}px;color:#F4F1EC;font:700 {30*u:.0f}px Man;letter-spacing:.42em">AFTER RAIN</div>'
+            f'<div style="position:absolute;left:{70*u:.0f}px;right:{70*u:.0f}px;bottom:{70*u:.0f}px;color:#F4F1EC;text-align:{align}">'
+            f'<div style="font:500 {78*u:.0f}px/1.08 Man;letter-spacing:-.025em">The minute<br>after the storm.</div>'
+            f'<div style="font:500 {28*u:.0f}px Man;margin-top:{24*u:.0f}px;opacity:.85;letter-spacing:.04em">Eau de parfum · 50 ml · from 12 January</div></div></div>')
+
+def s25():
+    layers = [("tag", "AFTER RAIN", "Wordmark · Manrope 700", True), ("layers", "The minute after the storm.", "Headline · Manrope 500", False), ("image", "Hero V3", "Image · locked", False)]
+    l = "".join(f'<div class="li" style="padding:9px 0"><span style="width:32px;height:32px;border-radius:10px;background:{V if on else C["soft"]};display:grid;place-items:center">{ic(i,16,"#fff" if on else V)}</span><div style="flex:1"><div style="font:700 13px Man">{t}</div><div class="mu" style="font:500 11px Man">{d}</div></div>{ic("lock" if i=="image" else "eye",17,M)}</div>' for i, t, d, on in layers)
+    return screen(f'''
+{top("Text layers", "Post 4:5 · After Rain", right=f'<div class="ib">{ic("undo",19)}</div>')}
+<div class="body" style="gap:10px">
+ <div style="position:relative;width:286px;height:358px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(27,23,48,.25)">{ad(286, 358)}
+  <div style="position:absolute;left:12px;top:10px;width:118px;height:24px;border:2px solid {VE};border-radius:3px"></div>
+  {"".join(f'<i style="position:absolute;left:{x}px;top:{y}px;width:8px;height:8px;background:#fff;border:2px solid {VE}"></i>' for x, y in ((8,6),(126,6),(8,30),(126,30)))}</div>
+ <div class="seg"><span class="on">Brand font</span><span>Size</span><span>Colour</span><span>Align</span></div>
+ <div class="card" style="padding:2px 14px">{l}</div></div>
+<div style="padding:8px 18px 32px"><div class="btn">Save post · text stays editable</div></div>''')
+
 SCREENS = [("S01-welcome", s01), ("S02-goal", s02), ("S03-brand-kit", s24), ("S04-studio", s03), ("S05-chat-brief", s04), ("S06-brief-card", s05),
            ("S07-create", s06), ("S08-choose-look", s07), ("S09-generating", s08), ("S10-drafts", s09), ("S11-refine", s10), ("S12-compare", s11),
            ("S13-versions", s12), ("S14-final", s13), ("S15-export", s14), ("S16-review", s15), ("S17-projects", s16), ("S18-project", s17),
-           ("S19-explore", s18), ("S20-credits", s19), ("S21-privacy", s20), ("S22-blocked", s21), ("S23-offline", s22), ("S24-empty", s23)]
+           ("S19-explore", s18), ("S20-credits", s19), ("S21-privacy", s20), ("S22-blocked", s21), ("S23-offline", s22), ("S24-empty", s23), ("S25-text-layers", s25)]
