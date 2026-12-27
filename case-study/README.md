@@ -1,6 +1,6 @@
 # MagicAI case study
 
-> **Status: LOCKED (final, approved by Purnananda on 27 Dec 2026).** Do not change these boards or screens without his explicit go-ahead. Locked version = git tag `case-study-locked`.
+> **Status: LOCKED (final, approved by Purnananda on 27 Dec 2026).** Do not change these boards or screens without his explicit go-ahead. Locked version = branch `locked-case-study`.
 
 
 Behance case study for MagicAI, a concept AI creative studio app ("Chromatic Playground" identity: Studio White, Carbon Violet, Electric Violet, Periwinkle, Vermilion, Ice Blue; Unbounded + Manrope).
